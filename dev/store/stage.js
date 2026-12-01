@@ -156,6 +156,21 @@ const scenes = {
     await waitFor(f, '.card .code');
   },
 
+  // Project card for hahah.id (1200x640, shown cropped to the middle on small cards).
+  async card() {
+    document.body.style.cssText = 'width:1200px;height:640px';
+    const p = html(`<div class="promo">
+      <div style="position:absolute;left:150px;top:200px">
+        <div style="display:flex;align-items:center;gap:18px"><span class="m"></span><span class="name" style="font-size:76px">kode<b>.in</b></span></div>
+        <div class="tag" style="margin-top:30px;font-size:30px">2FA codes in one click.</div>
+      </div></div>`);
+    p.querySelector('.m').append(logo(76));
+    document.body.append(p);
+    const f = popupFrame('https://northwind.app/login/2fa');
+    f.style.cssText = 'top:120px;right:110px;height:600px';
+    await waitFor(f, '.card .code');
+  },
+
   async promo() {
     document.body.style.cssText = 'width:440px;height:280px';
     const p = html(`<div class="promo" style="display:grid;place-items:center;text-align:center">

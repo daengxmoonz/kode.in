@@ -88,7 +88,7 @@ Generate two-factor authentication (TOTP/HOTP) codes for the user's accounts, ad
 
 **Privacy policy URL:**
 ```
-https://github.com/daengxmoonz/kode.in/blob/main/PRIVACY.md
+https://hahah.id/projects/kode-in/privacy/
 ```
 
 ## Distribution tab

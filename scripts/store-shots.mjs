@@ -21,6 +21,7 @@ const SHOTS = [
   ['settings', '5-settings.png', 1280, 800],
   ['marquee', 'marquee-1400x560.png', 1400, 560],
   ['promo', 'promo-440x280.png', 440, 280],
+  ['card', 'card-1200x640.png', 1200, 640], // project card on hahah.id
 ];
 
 const chromePath = [
