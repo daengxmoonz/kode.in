@@ -320,6 +320,12 @@
   "navAppearance": {
     "message": "Appearance"
   },
+  "openFullSettings": {
+    "message": "Open full settings page"
+  },
+  "settingsMenu": {
+    "message": "Settings"
+  },
   "theme": {
     "message": "Theme"
   },

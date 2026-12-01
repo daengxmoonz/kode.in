@@ -11,6 +11,7 @@ import { decodeBlob, loadJsQR } from '../lib/qr.js';
 import { fillOtpInPage } from '../lib/fill.js';
 import { unlockWithHello } from '../lib/hello.js';
 import { toast, confirmDialog, passwordField, avatar, applyTheme } from '../lib/ui.js';
+import { settingsUI, openFullSettings } from '../lib/settings-ui.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
@@ -268,7 +269,7 @@ function renderList() {
     h('div', { class: 'top-actions' },
       !IS_WINDOW && iconButton('scan', t('scanTitle'), scan, { class: 'accent' }),
       iconButton('plus', t('addTitle'), () => renderForm(null)),
-      iconButton('settings', t('settingsTitle'), () => chrome.runtime.openOptionsPage()),
+      iconButton('settings', t('settingsTitle'), () => renderSettingsMenu()),
       iconButton('lock', t('lockNow'), async () => {
         await vault.lock();
         clearKeyCache();
@@ -384,8 +385,9 @@ function card(entry, isHere) {
   h('div', { class: 'meta' },
     h('span', { class: 'issuer' }, entry.issuer || entry.account || t('noName')),
     entry.pinned && h('span', { class: 'pin-dot', title: t('pinned') }),
-    entry.issuer && entry.account && h('span', { class: `account ${blur ? 'blur' : ''}` }, entry.account)),
-  h('div', { class: 'code-row' }, codeEl, nextEl, actions),
+    entry.issuer && entry.account && h('span', { class: `account ${blur ? 'blur' : ''}` }, entry.account),
+    nextEl),
+  h('div', { class: 'code-row' }, codeEl, actions),
   timer);
 
   el.addEventListener('dragstart', (e) => {
@@ -827,6 +829,55 @@ function renderForm(entry) {
         err,
         h('div', { class: 'row between' }, remove || h('span'), h('button', { type: 'submit', class: 'btn primary' }, isEdit ? t('save') : t('add'))))));
   issuer.focus();
+}
+
+// ---------------------------------------------------------------- settings (inside the popup)
+
+function subHeader(title, onBack) {
+  return h('header', { class: 'topbar' },
+    iconButton('back', t('back'), onBack),
+    h('h1', { class: 'title' }, title),
+    h('span', { class: 'spacer' }));
+}
+
+async function renderSettingsMenu() {
+  const data = await vault.loadData();
+  const item = (ic, label, onClick, { external = false, badge = 0 } = {}) => h('button', { type: 'button', class: 'menu-item', onClick },
+    h('span', { class: 'menu-icon' }, icon(ic, 18)),
+    h('span', { class: 'menu-label' }, label),
+    badge ? h('span', { class: 'menu-badge' }, String(badge)) : null,
+    icon(external ? 'external' : 'chevron', 15));
+  screen(
+    subHeader(t('settingsMenu'), () => renderList()),
+    h('main', { class: 'menu-page' },
+      h('div', { class: 'menu-group' },
+        item('eye', t('navAppearance'), () => renderSettingsSection('appearance')),
+        item('shield', t('navSecurity'), () => renderSettingsSection('security')),
+        item('download', t('navBackup'), () => openFullSettings('backup'), { external: true }),
+        item('trash', t('navTrash'), () => renderSettingsSection('trash'), { badge: data.trash.length })),
+      h('div', { class: 'menu-group' },
+        item('key', t('navAbout'), () => renderSettingsSection('about')),
+        item('settings', t('openFullSettings'), () => openFullSettings(), { external: true }))));
+  document.querySelector('.menu-item')?.focus();
+}
+
+async function renderSettingsSection(id) {
+  const ui = settingsUI({
+    settings: state.settings,
+    popup: true,
+    refresh: (section) => renderSettingsSection(section),
+    onReset: () => {
+      clearKeyCache();
+      renderSetup();
+    },
+  });
+  const titles = { appearance: t('navAppearance'), security: t('navSecurity'), trash: t('navTrash'), about: t('navAbout') };
+  let body;
+  if (id === 'appearance') body = [ui.appearance()];
+  else if (id === 'security') body = [await ui.security()];
+  else if (id === 'trash') body = [ui.trash(await vault.loadData())];
+  else body = [ui.about(), ui.danger()];
+  screen(subHeader(titles[id], () => renderSettingsMenu()), h('main', { class: 'settings-page' }, body));
 }
 
 // ---------------------------------------------------------------- global keys

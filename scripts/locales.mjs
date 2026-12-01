@@ -128,6 +128,8 @@ const S = {
   // options
   optTitle: ['kode.in settings', 'Pengaturan kode.in'],
   navAppearance: ['Appearance', 'Tampilan'],
+  openFullSettings: ['Open full settings page', 'Buka halaman pengaturan penuh'],
+  settingsMenu: ['Settings', 'Pengaturan'],
   theme: ['Theme', 'Tema'],
   themeHint: ['System follows your Windows light/dark setting.', 'Sistem mengikuti mode terang/gelap Windows.'],
   themeSystem: ['System', 'Sistem'],

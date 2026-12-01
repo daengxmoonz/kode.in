@@ -1,24 +1,33 @@
+// Full-page settings. The popup has the same sections (see lib/settings-ui.js); this page adds
+// backup / import (file pickers and downloads behave better in a tab) and Windows Hello setup.
 import { t, errorText } from '../lib/i18n.js';
 import { h, icon, clear, logo, svgEl } from '../lib/dom.js';
-import { toast, confirmDialog, passwordField, avatar, applyTheme } from '../lib/ui.js';
+import { toast, passwordField, avatar, applyTheme } from '../lib/ui.js';
 import * as vault from '../lib/vault.js';
 import { getSettings, updateSettings } from '../lib/settings.js';
 import { buildOtpauth, mergeEntries, entriesFromText } from '../lib/otpauth.js';
 import { createBackup, openBackup, parseImport } from '../lib/backup.js';
 import { decodeBlob, loadJsQR } from '../lib/qr.js';
-import { helloAvailable, enableHello } from '../lib/hello.js';
-import { passwordScore } from '../lib/crypto.js';
+import { settingsUI } from '../lib/settings-ui.js';
 
 const root = document.getElementById('app');
 const lang = chrome.i18n?.getUILanguage?.().startsWith('id') ? 'id' : 'en';
 document.documentElement.lang = lang;
 document.title = t('optTitle');
 
-let settings = null;
+let ui = null;
 
 async function boot() {
-  settings = await getSettings();
+  const settings = await getSettings();
   applyTheme(settings.theme);
+  ui = settingsUI({
+    settings,
+    refresh: async (id) => {
+      await render();
+      document.getElementById(id)?.scrollIntoView();
+    },
+    onReset: () => renderMessage(t('err_no_vault')),
+  });
   if (!(await vault.isSetup())) return renderMessage(t('err_no_vault'));
   if (!(await vault.isUnlocked())) return renderUnlock();
   await render();
@@ -49,6 +58,7 @@ function renderUnlock() {
         try {
           await vault.unlock(pw.input.value);
           await render();
+          if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
         } catch (ex) {
           btn.disabled = false;
           err.textContent = ex.code === 'locked-out' ? t('lockedOutFor', Math.ceil((ex.until - Date.now()) / 1000)) : errorText(ex);
@@ -70,40 +80,15 @@ async function render() {
   shell(h('div', { class: 'opt-layout' },
     h('nav', { class: 'opt-nav' }, nav.map(([id, ic, label]) => h('a', { href: `#${id}` }, icon(ic, 16), label))),
     h('main', { class: 'opt-main' },
-      appearanceSection(),
-      await securitySection(),
+      ui.appearance(),
+      await ui.security(),
       backupSection(data),
-      trashSection(data),
-      dangerSection(),
-      aboutSection())));
+      ui.trash(data),
+      ui.danger(),
+      ui.about())));
 }
 
-// ---------------------------------------------------------------- helpers
-
-function panel(id, ic, title, hint, ...body) {
-  return h('section', { class: 'panel', id },
-    h('div', { class: 'panel-head' }, h('div', { class: 'panel-icon' }, icon(ic, 18)), h('div', {}, h('h2', {}, title), hint && h('p', { class: 'muted' }, hint))),
-    ...body);
-}
-
-function settingRow(title, hint, control) {
-  return h('div', { class: 'setting' }, h('div', {}, h('div', { class: 'setting-title' }, title), hint && h('div', { class: 'muted small' }, hint)), control);
-}
-
-function select(options, value, onChange) {
-  return h('select', { class: 'input compact', onChange: (e) => onChange(Number(e.target.value)) },
-    options.map(([v, label]) => h('option', { value: v, selected: v === value }, label)));
-}
-
-function toggle(value, onChange) {
-  const input = h('input', { type: 'checkbox', checked: value, onChange: (e) => onChange(e.target.checked) });
-  return h('label', { class: 'switch' }, input, h('span'));
-}
-
-async function save(patch) {
-  settings = await updateSettings(patch);
-  toast(t('saved'), { kind: 'ok', duration: 1400 });
-}
+// ---------------------------------------------------------------- backup
 
 function download(name, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -113,94 +98,6 @@ function download(name, text) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-
-function ago(ts) {
-  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
-  const days = Math.round((ts - Date.now()) / 86_400_000);
-  if (days === 0) {
-    const hours = Math.round((ts - Date.now()) / 3_600_000);
-    return rtf.format(hours, 'hour');
-  }
-  return rtf.format(days, 'day');
-}
-
-
-// ---------------------------------------------------------------- appearance
-
-function appearanceSection() {
-  const choices = [['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]];
-  const seg = h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': t('theme') },
-    choices.map(([value, label]) => h('button', {
-      type: 'button', role: 'radio', class: settings.theme === value ? 'on' : '', 'aria-checked': String(settings.theme === value),
-      onClick: async (e) => {
-        seg.querySelectorAll('button').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); });
-        e.currentTarget.classList.add('on');
-        e.currentTarget.setAttribute('aria-checked', 'true');
-        applyTheme(value);
-        await save({ theme: value });
-      },
-    }, label)));
-  return panel('appearance', 'eye', t('navAppearance'), null,
-    settingRow(t('theme'), t('themeHint'), seg),
-    settingRow(t('blurLabels'), t('blurLabelsHint'), toggle(settings.blurLabels, (v) => save({ blurLabels: v }))),
-    settingRow(t('showNext'), t('showNextHint'), toggle(settings.showNext, (v) => save({ showNext: v }))));
-}
-
-// ---------------------------------------------------------------- security
-
-async function securitySection() {
-  const lockOpts = [[1, t('oneMinute')], [5, t('minutes', 5)], [15, t('minutes', 15)], [30, t('minutes', 30)], [60, t('oneHour')], [0, t('onlyOnClose')]];
-  const clipOpts = [[15, t('seconds', 15)], [30, t('seconds', 30)], [60, t('seconds', 60)], [0, t('never')]];
-
-  const helloBox = h('div', { class: 'setting' });
-  const paintHello = async () => {
-    const on = await vault.hasPrf();
-    const available = await helloAvailable();
-    const control = on
-      ? h('div', { class: 'row' }, h('span', { class: 'badge ok' }, icon('check', 14), t('helloOn')),
-        h('button', { class: 'btn ghost small', type: 'button', onClick: async () => { await vault.disablePrf(); paintHello(); } }, t('helloDisable')))
-      : available
-        ? h('button', { class: 'btn primary small', type: 'button', onClick: async (e) => {
-          e.currentTarget.disabled = true;
-          try {
-            await enableHello();
-            toast(t('helloOn'), { kind: 'ok' });
-          } catch (ex) {
-            toast(ex?.name === 'NotAllowedError' ? t('helloCancelled') : errorText(ex), { kind: 'error', duration: 4000 });
-          }
-          paintHello();
-        } }, icon('fingerprint', 16), t('helloEnable'))
-        : h('span', { class: 'muted small' }, t('helloUnavailable'));
-    helloBox.replaceChildren(h('div', {}, h('div', { class: 'setting-title' }, t('helloTitle')), h('div', { class: 'muted small' }, t('helloHint'))), control);
-  };
-  await paintHello();
-
-  const cur = passwordField(t('currentPw'));
-  const next = passwordField(t('newPw'), 'new-password');
-  const next2 = passwordField(t('setupConfirmPh'), 'new-password');
-  const pwErr = h('p', { class: 'form-error' });
-  const pwForm = h('form', { class: 'stack', onSubmit: async (e) => {
-    e.preventDefault();
-    pwErr.textContent = '';
-    if (next.input.value !== next2.input.value) return (pwErr.textContent = t('setupMismatch'));
-    if (passwordScore(next.input.value) < 2 || next.input.value.length < 8) return (pwErr.textContent = t('err_weak_password'));
-    try {
-      await vault.changePassword(cur.input.value, next.input.value);
-      pwForm.reset();
-      toast(t('pwChanged'), { kind: 'ok' });
-    } catch (ex) {
-      pwErr.textContent = errorText(ex);
-    }
-  } }, h('div', { class: 'grid3' }, cur.el, next.el, next2.el), pwErr, h('div', {}, h('button', { class: 'btn ghost small', type: 'submit' }, t('changePw'))));
-
-  return panel('security', 'shield', t('navSecurity'), t('lockoutInfo'),
-    settingRow(t('autoLock'), t('autoLockHint'), select(lockOpts, settings.autoLockMin, (v) => save({ autoLockMin: v }))),
-    settingRow(t('clipClear'), t('clipClearHint'), select(clipOpts, settings.clipboardClearSec, (v) => save({ clipboardClearSec: v }))),
-    helloBox,
-    h('div', { class: 'setting column' }, h('div', { class: 'setting-title' }, t('changePw')), pwForm));
-}
-
-// ---------------------------------------------------------------- backup
 
 function backupSection(data) {
   const pw = passwordField(t('exportPwPh'), 'new-password');
@@ -213,7 +110,7 @@ function backupSection(data) {
       const file = await createBackup(entries, pw.input.value);
       const stamp = new Date().toISOString().slice(0, 10).replaceAll('-', '');
       download(`kodein-backup-${stamp}.json`, JSON.stringify(file, null, 2));
-      settings = await updateSettings({ lastBackupAt: Date.now() });
+      ui.settings = await updateSettings({ lastBackupAt: Date.now() });
       pw.input.value = '';
       toast(t('exported'), { kind: 'ok' });
     } catch (ex) {
@@ -228,9 +125,10 @@ function backupSection(data) {
     if (f) importFile(f, importArea);
   } });
 
-  return panel('backup', 'download', t('navBackup'), null,
+  const last = ui.settings.lastBackupAt;
+  return ui.panel('backup', 'download', t('navBackup'), null,
     h('div', { class: 'block' }, h('h3', {}, t('exportTitle')), h('p', { class: 'muted small' }, t('exportHint')), exportForm, expErr,
-      settings.lastBackupAt ? h('p', { class: 'muted small' }, `${t('backupNow')}: ${new Date(settings.lastBackupAt).toLocaleString(lang)}`) : null),
+      last ? h('p', { class: 'muted small' }, `${t('backupNow')}: ${new Date(last).toLocaleString(lang)}`) : null),
     h('div', { class: 'block' }, h('h3', {}, t('importTitle')), h('p', { class: 'muted small' }, t('importHint')),
       h('div', {}, h('button', { class: 'btn ghost', type: 'button', onClick: () => fileInput.click() }, icon('upload', 16), t('importFile'))), fileInput, importArea),
     h('div', { class: 'block' }, h('h3', {}, t('qrTitle')), h('p', { class: 'muted small' }, t('qrHint')), qrList(data.entries)));
@@ -251,7 +149,14 @@ async function importFile(file, area) {
         if (!entries) return;
       } else entries = parsed.entries;
     }
-    await mergeIntoVault(entries);
+    const r = await vault.updateData((d) => {
+      const m = mergeEntries(d.entries, entries);
+      d.entries = m.list;
+      return m;
+    });
+    toast(t('importResult', r.added.length, r.duplicates.length), { kind: 'ok', duration: 4000 });
+    await render();
+    document.getElementById('backup')?.scrollIntoView();
   } catch (ex) {
     toast(errorText(ex), { kind: 'error', duration: 4000 });
   }
@@ -277,19 +182,10 @@ function askBackupPassword(obj, area) {
   });
 }
 
-async function mergeIntoVault(entries) {
-  const r = await vault.updateData((d) => {
-    const m = mergeEntries(d.entries, entries);
-    d.entries = m.list;
-    return m;
-  });
-  toast(t('importResult', r.added.length, r.duplicates.length), { kind: 'ok', duration: 4000 });
-  await render();
-  document.getElementById('backup')?.scrollIntoView();
-}
-
+let qrLib;
 function qrSvg(text) {
-  return loadQrLib().then((qrcode) => {
+  qrLib ||= import('../../vendor/qrcode.mjs').then((m) => m.default);
+  return qrLib.then((qrcode) => {
     const q = qrcode(0, 'M');
     q.addData(text);
     q.make();
@@ -301,12 +197,6 @@ function qrSvg(text) {
     svg.append(svgEl('rect', { width: n + 2 * m, height: n + 2 * m, fill: '#fff' }), svgEl('path', { d, fill: '#000' }));
     return svg;
   });
-}
-
-let qrLib;
-function loadQrLib() {
-  qrLib ||= import('../../vendor/qrcode.mjs').then((m) => m.default);
-  return qrLib;
 }
 
 function qrList(entries) {
@@ -327,64 +217,6 @@ function qrList(entries) {
     } }, t('qrShow'));
     return h('li', {}, h('div', { class: 'acct' }, avatar(e), h('div', { class: 'grow' }, h('div', { class: 'setting-title' }, e.issuer || e.account), h('div', { class: 'muted small' }, e.account)), btn), slot);
   }));
-}
-
-// ---------------------------------------------------------------- trash
-
-function trashSection(data) {
-  const list = data.trash.length
-    ? h('ul', { class: 'acct-list' }, data.trash.map(({ entry, deletedAt }) => h('li', {}, h('div', { class: 'acct' },
-      avatar(entry),
-      h('div', { class: 'grow' }, h('div', { class: 'setting-title' }, entry.issuer || entry.account), h('div', { class: 'muted small' }, `${entry.account ? `${entry.account} · ` : ''}${t('deletedAgo', ago(deletedAt))}`)),
-      h('button', { class: 'btn ghost small', type: 'button', onClick: async () => {
-        await vault.updateData((d) => {
-          const i = d.trash.findIndex((x) => x.entry.id === entry.id);
-          if (i >= 0) d.entries.push(d.trash.splice(i, 1)[0].entry);
-        });
-        toast(t('restored', entry.issuer || entry.account), { kind: 'ok' });
-        await render();
-        document.getElementById('trash')?.scrollIntoView();
-      } }, icon('restore', 15), t('restore')),
-      h('button', { class: 'btn danger-ghost small', type: 'button', title: t('deleteForever'), onClick: async () => {
-        const ok = await confirmDialog({ title: t('deleteForever'), body: t('deleteForeverBody', entry.issuer || entry.account), confirm: t('deleteForever'), danger: true });
-        if (!ok) return;
-        await vault.updateData((d) => { d.trash = d.trash.filter((x) => x.entry.id !== entry.id); });
-        await render();
-        document.getElementById('trash')?.scrollIntoView();
-      } }, icon('trash', 15))))))
-    : h('p', { class: 'muted small' }, t('trashEmpty'));
-  return panel('trash', 'trash', t('navTrash'), t('trashHint'), list);
-}
-
-// ---------------------------------------------------------------- danger + about
-
-function dangerSection() {
-  return h('section', { class: 'panel danger-panel' },
-    settingRow(t('resetTitle'), t('resetHint'), h('button', { class: 'btn danger small', type: 'button', onClick: async () => {
-      const word = t('resetWord');
-      const ok = await confirmDialog({ title: t('resetTitle'), body: t('resetConfirmBody'), confirm: t('resetTitle'), danger: true, typeToConfirm: word });
-      if (!ok) return;
-      await vault.resetVault();
-      await chrome.storage.local.remove('settings');
-      renderMessage(t('err_no_vault'));
-    } }, t('resetTitle'))));
-}
-
-function aboutSection() {
-  const version = chrome.runtime.getManifest?.().version || 'dev';
-  const shortcut = h('kbd', {}, 'Alt+Shift+K');
-  chrome.commands?.getAll?.().then((cmds) => {
-    const c = cmds.find((x) => x.name === '_execute_action');
-    if (c?.shortcut) shortcut.textContent = c.shortcut;
-  });
-  return panel('about', 'key', t('navAbout'), null,
-    h('p', { class: 'about' }, t('aboutBody')),
-    h('dl', { class: 'facts' },
-      h('dt', {}, t('version')), h('dd', {}, version),
-      h('dt', {}, t('shortcut')), h('dd', {}, shortcut, h('span', { class: 'muted small' }, ` · ${t('shortcutHint')}`))),
-    h('div', { class: 'row' },
-      h('a', { class: 'link', href: 'https://github.com/daengxmoonz/kode.in', target: '_blank', rel: 'noopener' }, t('sourceCode'), icon('external', 13)),
-      h('a', { class: 'link', href: 'https://github.com/daengxmoonz/kode.in/blob/main/PRIVACY.md', target: '_blank', rel: 'noopener' }, t('privacyPolicy'), icon('external', 13))));
 }
 
 chrome.storage.onChanged?.addListener((changes, area) => {

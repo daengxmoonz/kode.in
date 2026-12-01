@@ -320,6 +320,12 @@
   "navAppearance": {
     "message": "Tampilan"
   },
+  "openFullSettings": {
+    "message": "Buka halaman pengaturan penuh"
+  },
+  "settingsMenu": {
+    "message": "Pengaturan"
+  },
   "theme": {
     "message": "Tema"
   },

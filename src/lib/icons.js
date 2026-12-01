@@ -11,6 +11,7 @@ export const ICONS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   back: '<path d="m15 18-6-6 6-6"/>',
+  chevron: '<path d="m9 6 6 6-6 6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   alert: '<path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4M12 17v.5"/>',
   fingerprint: '<path d="M6.5 6.5A7.5 7.5 0 0 1 19.5 11v1"/><path d="M4.5 10a7.5 7.5 0 0 1 .6-2"/><path d="M8.5 20a14 14 0 0 1-1-5.5V12a4.5 4.5 0 0 1 9 0v1.5"/><path d="M12 11.5v3a11 11 0 0 0 1.5 5.5"/><path d="M16.5 17a17 17 0 0 1-.5 3.5"/><path d="M4.5 14.5V13"/>',

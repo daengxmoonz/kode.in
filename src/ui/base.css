@@ -1,5 +1,16 @@
 /* kode.in design tokens + shared components. Dark first, light follows the system. */
+
+/* Noto Sans Mono (OFL-1.1, Google; successor of Droid Sans Mono) for the codes, bundled locally. */
+@font-face {
+  font-family: "Noto Sans Mono";
+  src: url("fonts/noto-sans-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
+  --code-font: "Noto Sans Mono", "Droid Sans Mono", Consolas, monospace;
   --bg: #0c0c10;
   --surface: #15151b;
   --surface-2: #1d1d25;
@@ -164,6 +175,49 @@ kbd {
 .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 11px; background: var(--surface-2); }
 .segmented button { height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .segmented button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+
+/* ---------- settings building blocks (popup + options page) ---------- */
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--border); }
+.setting.column { display: grid; gap: 12px; }
+.setting-text { min-width: 0; }
+.setting-title { font-weight: 600; }
+.small { font-size: 12.5px; }
+.grow { flex: 1; min-width: 0; }
+.row.wrap { flex-wrap: wrap; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.input.compact { width: auto; min-width: 180px; height: 34px; }
+.btn.small { height: 32px; padding: 0 12px; font-size: 13px; }
+
+.switch { position: relative; width: 40px; height: 23px; flex: none; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: 99px; background: var(--surface-3); transition: background .18s; pointer-events: none; }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: transform .18s; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(17px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.badge.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+
+.block { padding: 16px 0; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.block h3 { margin: 0; font-size: 14px; }
+.inline-ask { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: var(--surface-2); }
+.inline-ask p { display: flex; align-items: center; gap: 4px; }
+
+.acct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.acct { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; }
+.acct:hover { background: var(--surface-2); }
+.acct .avatar { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: color-mix(in srgb, var(--c) 82%, var(--text)); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.qr { width: 196px; height: 196px; border-radius: 12px; display: block; }
+
+.danger-panel { border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.danger-panel .setting { border-top: 0; padding: 0; }
+
+.about { max-width: 620px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 8px 0 12px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.link { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; margin-right: 14px; }
 
 /* ---------- toast ---------- */
 .toast {
