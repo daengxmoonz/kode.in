@@ -48,7 +48,7 @@
     "message": "Show password"
   },
   "setupTitle": {
-    "message": "Create your vault"
+    "message": "Set up kode.in"
   },
   "setupSubtitle": {
     "message": "Every code is encrypted with your master password. No server, no cloud."
@@ -60,7 +60,7 @@
     "message": "Repeat password"
   },
   "setupCreate": {
-    "message": "Create vault"
+    "message": "Get started"
   },
   "setupMismatch": {
     "message": "Passwords do not match."
@@ -96,7 +96,7 @@
     "message": "Locks itself when you are away"
   },
   "lockTitle": {
-    "message": "Vault locked"
+    "message": "kode.in is locked"
   },
   "lockSubtitle": {
     "message": "Enter your master password to see your codes."
@@ -237,7 +237,7 @@
     "message": "$1 accounts added"
   },
   "duplicate": {
-    "message": "$1 is already in your vault"
+    "message": "$1 is already in your list"
   },
   "deleted": {
     "message": "$1 moved to trash"
@@ -360,7 +360,7 @@
     "message": "Auto-lock"
   },
   "autoLockHint": {
-    "message": "Lock the vault after this much inactivity. It always locks when the browser closes."
+    "message": "Lock kode.in after this much inactivity. It always locks when the browser closes."
   },
   "minutes": {
     "message": "$1 minutes"
@@ -429,7 +429,7 @@
     "message": "Password changed"
   },
   "lockoutInfo": {
-    "message": "After 5 wrong passwords the vault waits longer between attempts."
+    "message": "After 5 wrong passwords, kode.in waits longer between attempts."
   },
   "exportTitle": {
     "message": "Encrypted backup"
@@ -498,13 +498,13 @@
     "message": "Danger zone"
   },
   "resetTitle": {
-    "message": "Erase vault"
+    "message": "Erase all data"
   },
   "resetHint": {
     "message": "Deletes every account and setting on this browser. This cannot be undone."
   },
   "resetConfirmBody": {
-    "message": "Type ERASE to delete the whole vault permanently."
+    "message": "Type ERASE to delete all your accounts permanently."
   },
   "resetWord": {
     "message": "ERASE"
@@ -540,13 +540,13 @@
     "message": "Use at least 8 characters."
   },
   "err_locked": {
-    "message": "The vault is locked. Open kode.in and unlock it first."
+    "message": "kode.in is locked. Open it and unlock it first."
   },
   "err_no_vault": {
     "message": "Set up kode.in first."
   },
   "err_exists": {
-    "message": "A vault already exists."
+    "message": "kode.in is already set up."
   },
   "err_no_qr": {
     "message": "No QR code found."
@@ -576,7 +576,7 @@
     "message": "This device or browser does not support Windows Hello unlock yet."
   },
   "err_prf_failed": {
-    "message": "Windows Hello did not unlock the vault. Use your password."
+    "message": "Windows Hello could not unlock kode.in. Use your password."
   },
   "err_no_prf": {
     "message": "Windows Hello is not set up."

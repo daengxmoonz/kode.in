@@ -201,8 +201,8 @@ kbd {
 .badge { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
 .badge.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
 
-.block { padding: 16px 0; border-top: 1px solid var(--border); display: grid; gap: 10px; }
-.block h3 { margin: 0; font-size: 14px; }
+.opt-block { padding: 16px 0; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.opt-block h3 { margin: 0; font-size: 14px; }
 .inline-ask { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: var(--surface-2); }
 .inline-ask p { display: flex; align-items: center; gap: 4px; }
 

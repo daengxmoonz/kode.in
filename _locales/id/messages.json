@@ -48,7 +48,7 @@
     "message": "Tampilkan password"
   },
   "setupTitle": {
-    "message": "Buat vault kamu"
+    "message": "Siapkan kode.in"
   },
   "setupSubtitle": {
     "message": "Semua kode dienkripsi dengan master password. Tanpa server, tanpa cloud."
@@ -60,7 +60,7 @@
     "message": "Ulangi password"
   },
   "setupCreate": {
-    "message": "Buat vault"
+    "message": "Mulai"
   },
   "setupMismatch": {
     "message": "Password tidak sama."
@@ -96,7 +96,7 @@
     "message": "Terkunci otomatis saat ditinggal"
   },
   "lockTitle": {
-    "message": "Vault terkunci"
+    "message": "kode.in terkunci"
   },
   "lockSubtitle": {
     "message": "Masukkan master password untuk melihat kode."
@@ -237,7 +237,7 @@
     "message": "$1 akun ditambahkan"
   },
   "duplicate": {
-    "message": "$1 sudah ada di vault"
+    "message": "$1 sudah ada di daftar"
   },
   "deleted": {
     "message": "$1 dipindah ke sampah"
@@ -354,13 +354,13 @@
     "message": "Tentang"
   },
   "optLockedTitle": {
-    "message": "Buka vault untuk mengubah pengaturan"
+    "message": "Buka kunci untuk mengubah pengaturan"
   },
   "autoLock": {
     "message": "Kunci otomatis"
   },
   "autoLockHint": {
-    "message": "Kunci vault setelah tidak dipakai selama ini. Selalu terkunci saat browser ditutup."
+    "message": "Kunci kode.in setelah tidak dipakai selama ini. Selalu terkunci saat browser ditutup."
   },
   "minutes": {
     "message": "$1 menit"
@@ -429,7 +429,7 @@
     "message": "Password diganti"
   },
   "lockoutInfo": {
-    "message": "Setelah 5 kali salah password, vault menunggu makin lama di setiap percobaan."
+    "message": "Setelah 5 kali salah password, kode.in menunggu makin lama di setiap percobaan."
   },
   "exportTitle": {
     "message": "Backup terenkripsi"
@@ -498,13 +498,13 @@
     "message": "Zona berbahaya"
   },
   "resetTitle": {
-    "message": "Hapus vault"
+    "message": "Hapus semua data"
   },
   "resetHint": {
     "message": "Menghapus semua akun dan pengaturan di browser ini. Tidak bisa dibatalkan."
   },
   "resetConfirmBody": {
-    "message": "Ketik HAPUS untuk menghapus seluruh vault secara permanen."
+    "message": "Ketik HAPUS untuk menghapus semua akun secara permanen."
   },
   "resetWord": {
     "message": "HAPUS"
@@ -540,13 +540,13 @@
     "message": "Gunakan minimal 8 karakter."
   },
   "err_locked": {
-    "message": "Vault terkunci. Buka kode.in dan buka kuncinya dulu."
+    "message": "kode.in terkunci. Buka dan masukkan password dulu."
   },
   "err_no_vault": {
     "message": "Atur kode.in terlebih dahulu."
   },
   "err_exists": {
-    "message": "Vault sudah ada."
+    "message": "kode.in sudah diatur."
   },
   "err_no_qr": {
     "message": "QR tidak ditemukan."
@@ -576,7 +576,7 @@
     "message": "Perangkat atau browser ini belum mendukung buka dengan Windows Hello."
   },
   "err_prf_failed": {
-    "message": "Windows Hello gagal membuka vault. Gunakan password."
+    "message": "Windows Hello gagal membuka kode.in. Gunakan password."
   },
   "err_no_prf": {
     "message": "Windows Hello belum diatur."

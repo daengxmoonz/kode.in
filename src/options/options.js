@@ -127,11 +127,11 @@ function backupSection(data) {
 
   const last = ui.settings.lastBackupAt;
   return ui.panel('backup', 'download', t('navBackup'), null,
-    h('div', { class: 'block' }, h('h3', {}, t('exportTitle')), h('p', { class: 'muted small' }, t('exportHint')), exportForm, expErr,
+    h('div', { class: 'opt-block' }, h('h3', {}, t('exportTitle')), h('p', { class: 'muted small' }, t('exportHint')), exportForm, expErr,
       last ? h('p', { class: 'muted small' }, `${t('backupNow')}: ${new Date(last).toLocaleString(lang)}`) : null),
-    h('div', { class: 'block' }, h('h3', {}, t('importTitle')), h('p', { class: 'muted small' }, t('importHint')),
+    h('div', { class: 'opt-block' }, h('h3', {}, t('importTitle')), h('p', { class: 'muted small' }, t('importHint')),
       h('div', {}, h('button', { class: 'btn ghost', type: 'button', onClick: () => fileInput.click() }, icon('upload', 16), t('importFile'))), fileInput, importArea),
-    h('div', { class: 'block' }, h('h3', {}, t('qrTitle')), h('p', { class: 'muted small' }, t('qrHint')), qrList(data.entries)));
+    h('div', { class: 'opt-block' }, h('h3', {}, t('qrTitle')), h('p', { class: 'muted small' }, t('qrHint')), qrList(data.entries)));
 }
 
 async function importFile(file, area) {

@@ -33,7 +33,7 @@ export async function enableHello() {
     publicKey: {
       challenge: randomBytes(32),
       rp: { name: 'kode.in' },
-      user: { id: randomBytes(16), name: 'kode.in', displayName: 'kode.in vault' },
+      user: { id: randomBytes(16), name: 'kode.in', displayName: 'kode.in' },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
       timeout: 60_000,
