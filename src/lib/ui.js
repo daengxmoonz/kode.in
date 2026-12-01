@@ -10,7 +10,7 @@ export function avatar(entry) {
   const path = BRANDS[brandSlug(entry.issuer)];
   let mark;
   if (path) {
-    mark = svgEl('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true' });
+    mark = svgEl('svg', { viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': 'true' });
     mark.append(svgEl('path', { d: path, fill: 'currentColor' }));
   }
   return h('div', { class: `avatar ${path ? 'logo' : ''}`, style: { '--c': brandColor(name) } }, mark || monogram(entry.issuer, entry.account));

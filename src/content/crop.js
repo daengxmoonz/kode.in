@@ -13,16 +13,16 @@
       :host { all: initial; }
       .layer { position: fixed; inset: 0; cursor: crosshair; background: rgba(8, 8, 14, .38); font: 600 13px "Segoe UI", system-ui, sans-serif; }
       .layer.selecting { background: transparent; }
-      .box { position: fixed; display: none; border: 2px solid #8b7bff; border-radius: 6px;
+      .box { position: fixed; display: none; border: 2px solid #1a73e8; border-radius: 6px;
              box-shadow: 0 0 0 9999px rgba(8, 8, 14, .45); pointer-events: none; }
       .size { position: absolute; right: -2px; bottom: -26px; padding: 2px 6px; border-radius: 6px;
-              background: #8b7bff; color: #fff; font: 600 11px ui-monospace, Consolas, monospace; }
+              background: #1a73e8; color: #fff; font: 600 11px ui-monospace, Consolas, monospace; }
       .hint, .toast { position: fixed; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
               padding: 9px 14px; border-radius: 12px; background: #15151b; color: #ededf2;
               border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); pointer-events: none; }
       .hint { top: 18px; }
       .toast { bottom: 22px; }
-      .dot { width: 8px; height: 8px; border-radius: 50%; background: #8b7bff; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #1a73e8; }
       .toast.ok .dot { background: #3ddc97; }
       .toast.error .dot { background: #ff5d6e; }
     </style>

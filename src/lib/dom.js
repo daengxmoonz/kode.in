@@ -57,12 +57,12 @@ export function iconButton(name, label, onClick, extra = {}) {
   return h('button', { type: 'button', class: `icon-btn ${extra.class || ''}`, title: label, 'aria-label': label, onClick, ...extra.attrs }, icon(name, extra.size || 18));
 }
 
+// Logo: the countdown arc itself (no box) with a dot in the middle.
 export function logo(size = 22) {
   const svg = svgEl('svg', { viewBox: '0 0 32 32', width: size, height: size, 'aria-hidden': 'true', class: 'logo-mark' });
   svg.append(
-    svgEl('rect', { x: 1, y: 1, width: 30, height: 30, rx: 9, fill: 'var(--accent)' }),
-    svgEl('circle', { cx: 16, cy: 16, r: 8, fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '38 50.3', transform: 'rotate(-90 16 16)' }),
-    svgEl('circle', { cx: 16, cy: 16, r: 2.6, fill: '#fff' }),
+    svgEl('circle', { cx: 16, cy: 16, r: 11, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '52 69.1', transform: 'rotate(-90 16 16)' }),
+    svgEl('circle', { cx: 16, cy: 16, r: 3.4, fill: 'var(--accent)' }),
   );
   return svg;
 }

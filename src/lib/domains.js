@@ -51,7 +51,7 @@ const SERVICES = [
   ['zoom', ['zoom.us'], '#2D8CFF'],
 ];
 
-const PALETTE = ['#7C6CFF', '#38BDF8', '#34D399', '#F472B6', '#FBBF24', '#F87171', '#A78BFA', '#2DD4BF'];
+const PALETTE = ['#4285F4', '#34A853', '#F9AB00', '#EA4335', '#A142F4', '#12B5CB', '#E8710A', '#F439A0'];
 
 // Issuer keyword -> Simple Icons slug, when it differs from the keyword itself.
 const ICON_SLUG = { twitter: 'x', 'battle.net': 'battledotnet', blizzard: 'battledotnet', 'epic games': 'epicgames' };

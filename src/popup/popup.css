@@ -57,10 +57,10 @@ body.is-window #app { height: 100vh; max-height: none; }
 .card.dragging { opacity: .4; }
 .card.drop-target { box-shadow: 0 -2px 0 0 var(--accent); }
 
+/* Plain brand mark or initial, no box behind it. */
 .avatar {
-  grid-column: 1; grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
-  font-weight: 700; font-size: 15px; color: color-mix(in srgb, var(--c) 82%, var(--text));
-  background: color-mix(in srgb, var(--c) 14%, transparent);
+  grid-column: 1; grid-row: 1 / 3; width: 36px; height: 36px; display: grid; place-items: center;
+  font: 500 24px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text));
 }
 .meta {
   grid-column: 2; grid-row: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px;

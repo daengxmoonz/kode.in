@@ -11,23 +11,23 @@
 
 :root {
   --code-font: "Google Sans", "Segoe UI", system-ui, sans-serif;
-  --bg: #0c0c10;
-  --surface: #15151b;
-  --surface-2: #1d1d25;
-  --surface-3: #262630;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.13);
-  --text: #ededf2;
-  --muted: #8d8d9b;
-  --faint: #5d5d6b;
-  --accent: #8b7bff;
-  --accent-2: #a597ff;
-  --accent-soft: rgba(139, 123, 255, 0.14);
-  --on-accent: #ffffff;
-  --danger: #ff5d6e;
-  --danger-soft: rgba(255, 93, 110, 0.13);
-  --ok: #3ddc97;
-  --warn: #ffc457;
+  --bg: #131314;
+  --surface: #1e1f20;
+  --surface-2: #282a2c;
+  --surface-3: #333537;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --faint: #5f6368;
+  --accent: #8ab4f8;
+  --accent-2: #aecbfa;
+  --accent-soft: rgba(138, 180, 248, 0.16);
+  --on-accent: #062e6f;
+  --danger: #f28b82;
+  --danger-soft: rgba(242, 139, 130, 0.14);
+  --ok: #81c995;
+  --warn: #fdd663;
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -39,42 +39,44 @@
 /* Light theme: when chosen explicitly, or when following a light system theme. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #f6f6f9;
+    --bg: #f8f9fa;
     --surface: #ffffff;
-    --surface-2: #f0f0f5;
-    --surface-3: #e7e7ee;
-    --border: rgba(16, 16, 32, 0.08);
-    --border-strong: rgba(16, 16, 32, 0.15);
-    --text: #16161d;
-    --muted: #6c6c7a;
-    --faint: #a3a3b0;
-    --accent: #6a58f0;
-    --accent-2: #5a47e6;
-    --accent-soft: rgba(106, 88, 240, 0.11);
-    --danger: #e5384b;
-    --danger-soft: rgba(229, 56, 75, 0.1);
-    --ok: #12a46a;
+    --surface-2: #f1f3f4;
+    --surface-3: #e8eaed;
+    --border: rgba(60, 64, 67, 0.12);
+    --border-strong: rgba(60, 64, 67, 0.22);
+    --text: #1f1f1f;
+    --muted: #5f6368;
+    --faint: #9aa0a6;
+    --accent: #1a73e8;
+    --accent-2: #1765cc;
+    --accent-soft: rgba(26, 115, 232, 0.1);
+    --danger: #d93025;
+    --danger-soft: rgba(217, 48, 37, 0.1);
+    --ok: #188038;
     --shadow: 0 10px 30px rgba(20, 20, 40, 0.14);
+    --on-accent: #ffffff;
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-  --bg: #f6f6f9;
+  --bg: #f8f9fa;
   --surface: #ffffff;
-  --surface-2: #f0f0f5;
-  --surface-3: #e7e7ee;
-  --border: rgba(16, 16, 32, 0.08);
-  --border-strong: rgba(16, 16, 32, 0.15);
-  --text: #16161d;
-  --muted: #6c6c7a;
-  --faint: #a3a3b0;
-  --accent: #6a58f0;
-  --accent-2: #5a47e6;
-  --accent-soft: rgba(106, 88, 240, 0.11);
-  --danger: #e5384b;
-  --danger-soft: rgba(229, 56, 75, 0.1);
-  --ok: #12a46a;
+  --surface-2: #f1f3f4;
+  --surface-3: #e8eaed;
+  --border: rgba(60, 64, 67, 0.12);
+  --border-strong: rgba(60, 64, 67, 0.22);
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --faint: #9aa0a6;
+  --accent: #1a73e8;
+  --accent-2: #1765cc;
+  --accent-soft: rgba(26, 115, 232, 0.1);
+  --danger: #d93025;
+  --danger-soft: rgba(217, 48, 37, 0.1);
+  --ok: #188038;
   --shadow: 0 10px 30px rgba(20, 20, 40, 0.14);
+  --on-accent: #ffffff;
   color-scheme: light;
 }
 
@@ -125,8 +127,8 @@ h1, h2, p { margin: 0; }
   cursor: pointer; transition: background .15s, color .15s;
 }
 .icon-btn:hover { background: var(--surface-2); color: var(--text); }
-.icon-btn.accent { color: var(--accent); background: var(--accent-soft); }
-.icon-btn.accent:hover { background: var(--accent); color: var(--on-accent); }
+.icon-btn.accent { color: var(--accent); }
+.icon-btn.accent:hover { background: var(--accent-soft); color: var(--accent); }
 .icon-btn.on { color: var(--accent); }
 .icon-btn.busy { pointer-events: none; animation: pulse 1s ease-in-out infinite; }
 
@@ -207,7 +209,7 @@ kbd {
 .acct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .acct { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; }
 .acct:hover { background: var(--surface-2); }
-.acct .avatar { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: color-mix(in srgb, var(--c) 82%, var(--text)); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.acct .avatar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; font: 500 21px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text)); }
 .qr { width: 196px; height: 196px; border-radius: 12px; display: block; }
 
 .danger-panel { border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
