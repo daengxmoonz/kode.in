@@ -1,4 +1,4 @@
-# kode.in
+# kode.in – 2FA Codes in One Click
 
 A lightweight, encrypted 2FA authenticator for Chrome. One click to scan the QR on screen.
 

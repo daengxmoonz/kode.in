@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const S = {
-  appName: ['kode.in – Authenticator', 'kode.in – Authenticator'],
+  appName: ['kode.in – 2FA Codes in One Click', 'kode.in – 2FA Codes in One Click'],
   appDesc: ['Lightweight, encrypted 2FA codes. One click to scan a QR on screen. Offline, no account, no cloud.', 'Kode 2FA yang ringan dan terenkripsi. Sekali klik untuk scan QR di layar. Offline, tanpa akun, tanpa cloud.'],
   cmdOpen: ['Open kode.in', 'Buka kode.in'],
 
