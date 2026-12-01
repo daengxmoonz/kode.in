@@ -1,0 +1,563 @@
+{
+  "appName": {
+    "message": "kode.in – Authenticator"
+  },
+  "appDesc": {
+    "message": "Kode 2FA yang ringan dan terenkripsi. Sekali klik untuk scan QR di layar. Offline, tanpa akun, tanpa cloud."
+  },
+  "cmdOpen": {
+    "message": "Buka kode.in"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "back": {
+    "message": "Kembali"
+  },
+  "save": {
+    "message": "Simpan"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "delete": {
+    "message": "Hapus"
+  },
+  "undo": {
+    "message": "Urungkan"
+  },
+  "edit": {
+    "message": "Ubah"
+  },
+  "later": {
+    "message": "Nanti"
+  },
+  "or": {
+    "message": "atau"
+  },
+  "all": {
+    "message": "Semua"
+  },
+  "import": {
+    "message": "Impor"
+  },
+  "saved": {
+    "message": "Tersimpan"
+  },
+  "showPassword": {
+    "message": "Tampilkan password"
+  },
+  "setupTitle": {
+    "message": "Buat vault kamu"
+  },
+  "setupSubtitle": {
+    "message": "Semua kode dienkripsi dengan master password. Tanpa server, tanpa cloud."
+  },
+  "setupPasswordPh": {
+    "message": "Master password (min. 8 karakter)"
+  },
+  "setupConfirmPh": {
+    "message": "Ulangi password"
+  },
+  "setupCreate": {
+    "message": "Buat vault"
+  },
+  "setupMismatch": {
+    "message": "Password tidak sama."
+  },
+  "setupWarning": {
+    "message": "Password ini tidak bisa dipulihkan. Simpan baik-baik dan buat backup."
+  },
+  "encrypting": {
+    "message": "Mengenkripsi…"
+  },
+  "strength0": {
+    "message": ""
+  },
+  "strength1": {
+    "message": "Lemah"
+  },
+  "strength2": {
+    "message": "Cukup"
+  },
+  "strength3": {
+    "message": "Kuat"
+  },
+  "strength4": {
+    "message": "Sangat kuat"
+  },
+  "featEncrypted": {
+    "message": "Enkripsi AES-256, kunci tidak pernah keluar dari perangkat"
+  },
+  "featOffline": {
+    "message": "Bekerja offline, tanpa pelacakan"
+  },
+  "featAutoLock": {
+    "message": "Terkunci otomatis saat ditinggal"
+  },
+  "lockTitle": {
+    "message": "Vault terkunci"
+  },
+  "lockSubtitle": {
+    "message": "Masukkan master password untuk melihat kode."
+  },
+  "lockPasswordPh": {
+    "message": "Master password"
+  },
+  "unlock": {
+    "message": "Buka"
+  },
+  "unlocking": {
+    "message": "Membuka…"
+  },
+  "unlockHello": {
+    "message": "Buka dengan Windows Hello"
+  },
+  "helloCancelled": {
+    "message": "Windows Hello dibatalkan."
+  },
+  "lockedOutFor": {
+    "message": "Terlalu banyak percobaan. Coba lagi dalam $1 dtk."
+  },
+  "lockNow": {
+    "message": "Kunci sekarang"
+  },
+  "searchPh": {
+    "message": "Cari akun…"
+  },
+  "scanTitle": {
+    "message": "Scan QR di layar"
+  },
+  "addTitle": {
+    "message": "Tambah akun"
+  },
+  "editTitle": {
+    "message": "Ubah akun"
+  },
+  "settingsTitle": {
+    "message": "Pengaturan & backup"
+  },
+  "emptyTitle": {
+    "message": "Belum ada akun"
+  },
+  "emptyBody": {
+    "message": "Buka halaman yang menampilkan QR 2FA lalu klik Scan. Bisa juga tempel atau seret gambar QR ke sini."
+  },
+  "emptyBodyWindow": {
+    "message": "Tempel atau seret gambar QR ke sini, atau tambah akun manual."
+  },
+  "addManual": {
+    "message": "Tambah manual"
+  },
+  "noResults": {
+    "message": "Tidak ada yang cocok dengan “$1”."
+  },
+  "forThisSite": {
+    "message": "Untuk $1"
+  },
+  "allAccounts": {
+    "message": "Semua akun"
+  },
+  "clickToCopy": {
+    "message": "Tekan Enter untuk menyalin"
+  },
+  "noName": {
+    "message": "Tanpa nama"
+  },
+  "pinned": {
+    "message": "Disematkan"
+  },
+  "pin": {
+    "message": "Sematkan di atas"
+  },
+  "unpin": {
+    "message": "Lepas sematan"
+  },
+  "fillTitle": {
+    "message": "Isi ke halaman"
+  },
+  "hotpNext": {
+    "message": "Buat kode berikutnya"
+  },
+  "backupNever": {
+    "message": "Kamu belum pernah membuat backup."
+  },
+  "backupOld": {
+    "message": "Belum backup 30 hari terakhir."
+  },
+  "backupNow": {
+    "message": "Backup"
+  },
+  "dropHere": {
+    "message": "Lepaskan gambar QR"
+  },
+  "copied": {
+    "message": "Tersalin"
+  },
+  "copiedClears": {
+    "message": "Tersalin · clipboard dihapus dalam $1 dtk"
+  },
+  "copyFailed": {
+    "message": "Gagal menyalin"
+  },
+  "filled": {
+    "message": "Kode diisi"
+  },
+  "fillNoPage": {
+    "message": "Tidak ada halaman web untuk diisi"
+  },
+  "fillBlocked": {
+    "message": "Halaman ini tidak mengizinkan extension"
+  },
+  "fillNotFound": {
+    "message": "Kolom kode tidak ditemukan, jadi kode disalin"
+  },
+  "filledLink": {
+    "message": "Terisi. Tautkan akun ini ke $1?"
+  },
+  "linkDomain": {
+    "message": "Tautkan"
+  },
+  "linkedDomain": {
+    "message": "Ditautkan ke $1"
+  },
+  "phishTitle": {
+    "message": "Situs ini tidak cocok"
+  },
+  "phishBody": {
+    "message": "Kamu sedang di $1, tapi akun ini untuk $2. Ini bisa jadi halaman phishing. Tetap isi?"
+  },
+  "phishConfirm": {
+    "message": "Tetap isi"
+  },
+  "addedOne": {
+    "message": "$1 ditambahkan"
+  },
+  "addedMany": {
+    "message": "$1 akun ditambahkan"
+  },
+  "duplicate": {
+    "message": "$1 sudah ada di vault"
+  },
+  "deleted": {
+    "message": "$1 dipindah ke sampah"
+  },
+  "dropTitle": {
+    "message": "Tempel atau seret gambar QR"
+  },
+  "dropSub": {
+    "message": "Ctrl+V · atau klik untuk pilih file"
+  },
+  "orManual": {
+    "message": "atau isi manual"
+  },
+  "issuer": {
+    "message": "Layanan"
+  },
+  "account": {
+    "message": "Akun"
+  },
+  "secret": {
+    "message": "Kunci rahasia"
+  },
+  "secretHint": {
+    "message": "Kode teks di bawah QR (“tidak bisa scan?”)"
+  },
+  "domain": {
+    "message": "Situs web"
+  },
+  "domainHint": {
+    "message": "Dipakai untuk peringatan halaman phishing"
+  },
+  "group": {
+    "message": "Folder"
+  },
+  "groupPh": {
+    "message": "mis. Kantor"
+  },
+  "advanced": {
+    "message": "Lanjutan"
+  },
+  "type": {
+    "message": "Tipe"
+  },
+  "typeTotp": {
+    "message": "Berbasis waktu (TOTP)"
+  },
+  "typeHotp": {
+    "message": "Berbasis counter (HOTP)"
+  },
+  "algorithm": {
+    "message": "Algoritma"
+  },
+  "digits": {
+    "message": "Digit"
+  },
+  "period": {
+    "message": "Periode (detik)"
+  },
+  "counter": {
+    "message": "Counter"
+  },
+  "needName": {
+    "message": "Isi nama layanan atau akun."
+  },
+  "cropHint": {
+    "message": "Seret mengelilingi QR · Esc untuk batal"
+  },
+  "scanning": {
+    "message": "Membaca QR…"
+  },
+  "optTitle": {
+    "message": "Pengaturan kode.in"
+  },
+  "navSecurity": {
+    "message": "Keamanan"
+  },
+  "navBackup": {
+    "message": "Backup & impor"
+  },
+  "navTrash": {
+    "message": "Sampah"
+  },
+  "navAbout": {
+    "message": "Tentang"
+  },
+  "optLockedTitle": {
+    "message": "Buka vault untuk mengubah pengaturan"
+  },
+  "autoLock": {
+    "message": "Kunci otomatis"
+  },
+  "autoLockHint": {
+    "message": "Kunci vault setelah tidak dipakai selama ini. Selalu terkunci saat browser ditutup."
+  },
+  "minutes": {
+    "message": "$1 menit"
+  },
+  "oneMinute": {
+    "message": "1 menit"
+  },
+  "oneHour": {
+    "message": "1 jam"
+  },
+  "onlyOnClose": {
+    "message": "Hanya saat browser ditutup"
+  },
+  "clipClear": {
+    "message": "Hapus clipboard setelah menyalin"
+  },
+  "clipClearHint": {
+    "message": "Menghapus kode yang disalin supaya tidak tertinggal."
+  },
+  "seconds": {
+    "message": "$1 detik"
+  },
+  "never": {
+    "message": "Tidak pernah"
+  },
+  "blurLabels": {
+    "message": "Sembunyikan nama akun"
+  },
+  "blurLabelsHint": {
+    "message": "Blur email dan username sampai di-hover. Berguna saat share screen."
+  },
+  "showNext": {
+    "message": "Tampilkan kode berikutnya"
+  },
+  "showNextHint": {
+    "message": "Di 5 detik terakhir, supaya tidak mengetik kode yang hampir habis."
+  },
+  "helloTitle": {
+    "message": "Windows Hello / sidik jari"
+  },
+  "helloHint": {
+    "message": "Buka dengan PIN, wajah, atau sidik jari. Master password tetap bisa dipakai."
+  },
+  "helloEnable": {
+    "message": "Aktifkan"
+  },
+  "helloDisable": {
+    "message": "Matikan"
+  },
+  "helloOn": {
+    "message": "Windows Hello aktif"
+  },
+  "helloUnavailable": {
+    "message": "Tidak tersedia di perangkat ini."
+  },
+  "changePw": {
+    "message": "Ganti master password"
+  },
+  "currentPw": {
+    "message": "Password sekarang"
+  },
+  "newPw": {
+    "message": "Password baru"
+  },
+  "pwChanged": {
+    "message": "Password diganti"
+  },
+  "lockoutInfo": {
+    "message": "Setelah 5 kali salah password, vault menunggu makin lama di setiap percobaan."
+  },
+  "exportTitle": {
+    "message": "Backup terenkripsi"
+  },
+  "exportHint": {
+    "message": "File .json yang dilindungi password. Simpan di luar komputer ini, mis. di flashdisk."
+  },
+  "exportPwPh": {
+    "message": "Password backup (boleh sama dengan master password)"
+  },
+  "exportBtn": {
+    "message": "Unduh backup"
+  },
+  "exported": {
+    "message": "Backup diunduh"
+  },
+  "importTitle": {
+    "message": "Impor"
+  },
+  "importHint": {
+    "message": "Backup kode.in, Aegis (JSON tanpa enkripsi), 2FAS (.2fas), file teks berisi link otpauth://, atau gambar QR, termasuk ekspor Google Authenticator."
+  },
+  "importFile": {
+    "message": "Pilih file"
+  },
+  "importPw": {
+    "message": "Backup ini terenkripsi. Masukkan password-nya."
+  },
+  "importResult": {
+    "message": "$1 ditambahkan, $2 sudah ada"
+  },
+  "qrTitle": {
+    "message": "Pindah ke HP"
+  },
+  "qrHint": {
+    "message": "Tampilkan akun sebagai QR lalu scan dengan HP. Siapa pun yang melihatnya bisa menyalin akun itu."
+  },
+  "qrShow": {
+    "message": "Tampilkan QR"
+  },
+  "qrHide": {
+    "message": "Sembunyikan"
+  },
+  "trashHint": {
+    "message": "Akun yang dihapus disimpan di sini selama 30 hari."
+  },
+  "trashEmpty": {
+    "message": "Sampah kosong."
+  },
+  "restore": {
+    "message": "Pulihkan"
+  },
+  "restored": {
+    "message": "$1 dipulihkan"
+  },
+  "deletedAgo": {
+    "message": "Dihapus $1"
+  },
+  "deleteForever": {
+    "message": "Hapus permanen"
+  },
+  "deleteForeverBody": {
+    "message": "$1 akan dihapus selamanya. Kalau 2FA akun ini masih aktif, kamu bisa kehilangan akses."
+  },
+  "dangerZone": {
+    "message": "Zona berbahaya"
+  },
+  "resetTitle": {
+    "message": "Hapus vault"
+  },
+  "resetHint": {
+    "message": "Menghapus semua akun dan pengaturan di browser ini. Tidak bisa dibatalkan."
+  },
+  "resetConfirmBody": {
+    "message": "Ketik HAPUS untuk menghapus seluruh vault secara permanen."
+  },
+  "resetWord": {
+    "message": "HAPUS"
+  },
+  "aboutBody": {
+    "message": "kode.in menyimpan kode 2FA kamu terenkripsi di perangkat ini. Tidak ada server, tidak ada data yang dikirim, dan hanya menyentuh halaman saat kamu klik Scan atau Isi."
+  },
+  "shortcut": {
+    "message": "Pintasan"
+  },
+  "shortcutHint": {
+    "message": "Ubah di chrome://extensions/shortcuts"
+  },
+  "version": {
+    "message": "Versi"
+  },
+  "privacyPolicy": {
+    "message": "Kebijakan privasi"
+  },
+  "sourceCode": {
+    "message": "Kode sumber"
+  },
+  "err_generic": {
+    "message": "Terjadi kesalahan."
+  },
+  "err_bad_password": {
+    "message": "Password salah."
+  },
+  "err_locked_out": {
+    "message": "Terlalu banyak percobaan. Tunggu sebentar."
+  },
+  "err_weak_password": {
+    "message": "Gunakan minimal 8 karakter."
+  },
+  "err_locked": {
+    "message": "Vault terkunci. Buka kode.in dan buka kuncinya dulu."
+  },
+  "err_no_vault": {
+    "message": "Atur kode.in terlebih dahulu."
+  },
+  "err_exists": {
+    "message": "Vault sudah ada."
+  },
+  "err_no_qr": {
+    "message": "QR tidak ditemukan."
+  },
+  "err_not_otp": {
+    "message": "QR itu bukan kode 2FA."
+  },
+  "err_not_otpauth": {
+    "message": "Itu bukan link otpauth://."
+  },
+  "err_unsupported_type": {
+    "message": "Tipe kode ini tidak didukung."
+  },
+  "err_bad_migration": {
+    "message": "Ekspor Google Authenticator tidak bisa dibaca."
+  },
+  "err_invalid_secret": {
+    "message": "Kunci rahasia tidak valid (huruf A–Z dan angka 2–7)."
+  },
+  "err_empty_secret": {
+    "message": "Kunci rahasia kosong."
+  },
+  "err_cannot_capture": {
+    "message": "Chrome tidak mengizinkan scan di halaman ini. Coba di halaman web biasa."
+  },
+  "err_prf_unsupported": {
+    "message": "Perangkat atau browser ini belum mendukung buka dengan Windows Hello."
+  },
+  "err_prf_failed": {
+    "message": "Windows Hello gagal membuka vault. Gunakan password."
+  },
+  "err_no_prf": {
+    "message": "Windows Hello belum diatur."
+  },
+  "err_bad_backup": {
+    "message": "File ini bukan backup yang bisa dibaca kode.in."
+  },
+  "err_encrypted_aegis": {
+    "message": "Ekspor Aegis tanpa enkripsi, lalu impor file tersebut."
+  },
+  "err_encrypted_2fas": {
+    "message": "Ekspor 2FAS tanpa password, lalu impor file tersebut."
+  }
+}

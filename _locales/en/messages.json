@@ -1,0 +1,563 @@
+{
+  "appName": {
+    "message": "kode.in – Authenticator"
+  },
+  "appDesc": {
+    "message": "Lightweight, encrypted 2FA codes. One click to scan a QR on screen. Offline, no account, no cloud."
+  },
+  "cmdOpen": {
+    "message": "Open kode.in"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "later": {
+    "message": "Later"
+  },
+  "or": {
+    "message": "or"
+  },
+  "all": {
+    "message": "All"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "showPassword": {
+    "message": "Show password"
+  },
+  "setupTitle": {
+    "message": "Create your vault"
+  },
+  "setupSubtitle": {
+    "message": "Every code is encrypted with your master password. No server, no cloud."
+  },
+  "setupPasswordPh": {
+    "message": "Master password (min. 8 characters)"
+  },
+  "setupConfirmPh": {
+    "message": "Repeat password"
+  },
+  "setupCreate": {
+    "message": "Create vault"
+  },
+  "setupMismatch": {
+    "message": "Passwords do not match."
+  },
+  "setupWarning": {
+    "message": "This password can't be recovered. Keep it somewhere safe and make a backup."
+  },
+  "encrypting": {
+    "message": "Encrypting…"
+  },
+  "strength0": {
+    "message": ""
+  },
+  "strength1": {
+    "message": "Weak"
+  },
+  "strength2": {
+    "message": "Fair"
+  },
+  "strength3": {
+    "message": "Strong"
+  },
+  "strength4": {
+    "message": "Very strong"
+  },
+  "featEncrypted": {
+    "message": "AES-256 encryption, keys never leave this device"
+  },
+  "featOffline": {
+    "message": "Works offline, no tracking"
+  },
+  "featAutoLock": {
+    "message": "Locks itself when you are away"
+  },
+  "lockTitle": {
+    "message": "Vault locked"
+  },
+  "lockSubtitle": {
+    "message": "Enter your master password to see your codes."
+  },
+  "lockPasswordPh": {
+    "message": "Master password"
+  },
+  "unlock": {
+    "message": "Unlock"
+  },
+  "unlocking": {
+    "message": "Unlocking…"
+  },
+  "unlockHello": {
+    "message": "Unlock with Windows Hello"
+  },
+  "helloCancelled": {
+    "message": "Windows Hello was cancelled."
+  },
+  "lockedOutFor": {
+    "message": "Too many attempts. Try again in $1 s."
+  },
+  "lockNow": {
+    "message": "Lock now"
+  },
+  "searchPh": {
+    "message": "Search accounts…"
+  },
+  "scanTitle": {
+    "message": "Scan QR on screen"
+  },
+  "addTitle": {
+    "message": "Add account"
+  },
+  "editTitle": {
+    "message": "Edit account"
+  },
+  "settingsTitle": {
+    "message": "Settings & backup"
+  },
+  "emptyTitle": {
+    "message": "No accounts yet"
+  },
+  "emptyBody": {
+    "message": "Open the page showing your 2FA QR code and click Scan. You can also paste or drop a QR image here."
+  },
+  "emptyBodyWindow": {
+    "message": "Paste or drop a QR image here, or add an account manually."
+  },
+  "addManual": {
+    "message": "Add manually"
+  },
+  "noResults": {
+    "message": "Nothing matches “$1”."
+  },
+  "forThisSite": {
+    "message": "For $1"
+  },
+  "allAccounts": {
+    "message": "All accounts"
+  },
+  "clickToCopy": {
+    "message": "Press Enter to copy"
+  },
+  "noName": {
+    "message": "Untitled"
+  },
+  "pinned": {
+    "message": "Pinned"
+  },
+  "pin": {
+    "message": "Pin to top"
+  },
+  "unpin": {
+    "message": "Unpin"
+  },
+  "fillTitle": {
+    "message": "Fill into page"
+  },
+  "hotpNext": {
+    "message": "Generate next code"
+  },
+  "backupNever": {
+    "message": "You haven't made a backup yet."
+  },
+  "backupOld": {
+    "message": "No backup in the last 30 days."
+  },
+  "backupNow": {
+    "message": "Back up"
+  },
+  "dropHere": {
+    "message": "Drop the QR image"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copiedClears": {
+    "message": "Copied · clipboard clears in $1 s"
+  },
+  "copyFailed": {
+    "message": "Could not copy"
+  },
+  "filled": {
+    "message": "Code filled in"
+  },
+  "fillNoPage": {
+    "message": "No web page to fill here"
+  },
+  "fillBlocked": {
+    "message": "This page does not allow extensions"
+  },
+  "fillNotFound": {
+    "message": "No code field found, so the code was copied instead"
+  },
+  "filledLink": {
+    "message": "Filled. Link this account to $1?"
+  },
+  "linkDomain": {
+    "message": "Link"
+  },
+  "linkedDomain": {
+    "message": "Linked to $1"
+  },
+  "phishTitle": {
+    "message": "This site does not match"
+  },
+  "phishBody": {
+    "message": "You are on $1, but this account belongs to $2. This could be a phishing page. Fill in anyway?"
+  },
+  "phishConfirm": {
+    "message": "Fill anyway"
+  },
+  "addedOne": {
+    "message": "Added $1"
+  },
+  "addedMany": {
+    "message": "$1 accounts added"
+  },
+  "duplicate": {
+    "message": "$1 is already in your vault"
+  },
+  "deleted": {
+    "message": "$1 moved to trash"
+  },
+  "dropTitle": {
+    "message": "Paste or drop a QR image"
+  },
+  "dropSub": {
+    "message": "Ctrl+V · or click to choose a file"
+  },
+  "orManual": {
+    "message": "or enter manually"
+  },
+  "issuer": {
+    "message": "Service"
+  },
+  "account": {
+    "message": "Account"
+  },
+  "secret": {
+    "message": "Secret key"
+  },
+  "secretHint": {
+    "message": "The text code shown under the QR (\"can't scan?\")"
+  },
+  "domain": {
+    "message": "Website"
+  },
+  "domainHint": {
+    "message": "Used to warn you about phishing pages"
+  },
+  "group": {
+    "message": "Folder"
+  },
+  "groupPh": {
+    "message": "e.g. Work"
+  },
+  "advanced": {
+    "message": "Advanced"
+  },
+  "type": {
+    "message": "Type"
+  },
+  "typeTotp": {
+    "message": "Time based (TOTP)"
+  },
+  "typeHotp": {
+    "message": "Counter based (HOTP)"
+  },
+  "algorithm": {
+    "message": "Algorithm"
+  },
+  "digits": {
+    "message": "Digits"
+  },
+  "period": {
+    "message": "Period (seconds)"
+  },
+  "counter": {
+    "message": "Counter"
+  },
+  "needName": {
+    "message": "Fill in the service or account name."
+  },
+  "cropHint": {
+    "message": "Drag around the QR code · Esc to cancel"
+  },
+  "scanning": {
+    "message": "Reading QR…"
+  },
+  "optTitle": {
+    "message": "kode.in settings"
+  },
+  "navSecurity": {
+    "message": "Security"
+  },
+  "navBackup": {
+    "message": "Backup & import"
+  },
+  "navTrash": {
+    "message": "Trash"
+  },
+  "navAbout": {
+    "message": "About"
+  },
+  "optLockedTitle": {
+    "message": "Unlock to change settings"
+  },
+  "autoLock": {
+    "message": "Auto-lock"
+  },
+  "autoLockHint": {
+    "message": "Lock the vault after this much inactivity. It always locks when the browser closes."
+  },
+  "minutes": {
+    "message": "$1 minutes"
+  },
+  "oneMinute": {
+    "message": "1 minute"
+  },
+  "oneHour": {
+    "message": "1 hour"
+  },
+  "onlyOnClose": {
+    "message": "Only when the browser closes"
+  },
+  "clipClear": {
+    "message": "Clear clipboard after copying"
+  },
+  "clipClearHint": {
+    "message": "Removes the copied code so it does not linger."
+  },
+  "seconds": {
+    "message": "$1 seconds"
+  },
+  "never": {
+    "message": "Never"
+  },
+  "blurLabels": {
+    "message": "Hide account names"
+  },
+  "blurLabelsHint": {
+    "message": "Blurs emails and usernames until you hover. Handy when sharing your screen."
+  },
+  "showNext": {
+    "message": "Show the next code"
+  },
+  "showNextHint": {
+    "message": "In the last 5 seconds, so you never type an expiring code."
+  },
+  "helloTitle": {
+    "message": "Windows Hello / fingerprint"
+  },
+  "helloHint": {
+    "message": "Unlock with your PIN, face or fingerprint. Your master password still works."
+  },
+  "helloEnable": {
+    "message": "Turn on"
+  },
+  "helloDisable": {
+    "message": "Turn off"
+  },
+  "helloOn": {
+    "message": "Windows Hello is on"
+  },
+  "helloUnavailable": {
+    "message": "Not available on this device."
+  },
+  "changePw": {
+    "message": "Change master password"
+  },
+  "currentPw": {
+    "message": "Current password"
+  },
+  "newPw": {
+    "message": "New password"
+  },
+  "pwChanged": {
+    "message": "Password changed"
+  },
+  "lockoutInfo": {
+    "message": "After 5 wrong passwords the vault waits longer between attempts."
+  },
+  "exportTitle": {
+    "message": "Encrypted backup"
+  },
+  "exportHint": {
+    "message": "A .json file protected with a password. Keep it off this computer, e.g. on a USB drive."
+  },
+  "exportPwPh": {
+    "message": "Backup password (can be your master password)"
+  },
+  "exportBtn": {
+    "message": "Download backup"
+  },
+  "exported": {
+    "message": "Backup downloaded"
+  },
+  "importTitle": {
+    "message": "Import"
+  },
+  "importHint": {
+    "message": "kode.in backup, Aegis (plain JSON), 2FAS (.2fas), a text file of otpauth:// links, or a QR image, including Google Authenticator export."
+  },
+  "importFile": {
+    "message": "Choose file"
+  },
+  "importPw": {
+    "message": "This backup is encrypted. Enter its password."
+  },
+  "importResult": {
+    "message": "$1 added, $2 already existed"
+  },
+  "qrTitle": {
+    "message": "Move to your phone"
+  },
+  "qrHint": {
+    "message": "Show an account as a QR code and scan it with your phone. Anyone who sees it can copy the account."
+  },
+  "qrShow": {
+    "message": "Show QR"
+  },
+  "qrHide": {
+    "message": "Hide"
+  },
+  "trashHint": {
+    "message": "Deleted accounts stay here for 30 days."
+  },
+  "trashEmpty": {
+    "message": "Trash is empty."
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "restored": {
+    "message": "$1 restored"
+  },
+  "deletedAgo": {
+    "message": "Deleted $1"
+  },
+  "deleteForever": {
+    "message": "Delete forever"
+  },
+  "deleteForeverBody": {
+    "message": "$1 will be removed for good. If 2FA is still on for this account, you may lose access to it."
+  },
+  "dangerZone": {
+    "message": "Danger zone"
+  },
+  "resetTitle": {
+    "message": "Erase vault"
+  },
+  "resetHint": {
+    "message": "Deletes every account and setting on this browser. This cannot be undone."
+  },
+  "resetConfirmBody": {
+    "message": "Type ERASE to delete the whole vault permanently."
+  },
+  "resetWord": {
+    "message": "ERASE"
+  },
+  "aboutBody": {
+    "message": "kode.in keeps your 2FA codes encrypted on this device. It has no server, sends no data, and only touches a page when you click Scan or Fill."
+  },
+  "shortcut": {
+    "message": "Shortcut"
+  },
+  "shortcutHint": {
+    "message": "Change it at chrome://extensions/shortcuts"
+  },
+  "version": {
+    "message": "Version"
+  },
+  "privacyPolicy": {
+    "message": "Privacy policy"
+  },
+  "sourceCode": {
+    "message": "Source code"
+  },
+  "err_generic": {
+    "message": "Something went wrong."
+  },
+  "err_bad_password": {
+    "message": "Wrong password."
+  },
+  "err_locked_out": {
+    "message": "Too many attempts. Please wait."
+  },
+  "err_weak_password": {
+    "message": "Use at least 8 characters."
+  },
+  "err_locked": {
+    "message": "The vault is locked. Open kode.in and unlock it first."
+  },
+  "err_no_vault": {
+    "message": "Set up kode.in first."
+  },
+  "err_exists": {
+    "message": "A vault already exists."
+  },
+  "err_no_qr": {
+    "message": "No QR code found."
+  },
+  "err_not_otp": {
+    "message": "That QR is not a 2FA code."
+  },
+  "err_not_otpauth": {
+    "message": "That is not an otpauth:// link."
+  },
+  "err_unsupported_type": {
+    "message": "This code type is not supported."
+  },
+  "err_bad_migration": {
+    "message": "Could not read the Google Authenticator export."
+  },
+  "err_invalid_secret": {
+    "message": "The secret key is not valid (letters A–Z and digits 2–7)."
+  },
+  "err_empty_secret": {
+    "message": "The secret key is empty."
+  },
+  "err_cannot_capture": {
+    "message": "Chrome doesn't allow scanning this page. Try a normal web page."
+  },
+  "err_prf_unsupported": {
+    "message": "This device or browser does not support Windows Hello unlock yet."
+  },
+  "err_prf_failed": {
+    "message": "Windows Hello did not unlock the vault. Use your password."
+  },
+  "err_no_prf": {
+    "message": "Windows Hello is not set up."
+  },
+  "err_bad_backup": {
+    "message": "This file is not a backup kode.in can read."
+  },
+  "err_encrypted_aegis": {
+    "message": "Export Aegis without encryption, then import that file."
+  },
+  "err_encrypted_2fas": {
+    "message": "Export 2FAS without a password, then import that file."
+  }
+}
