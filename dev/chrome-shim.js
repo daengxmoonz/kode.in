@@ -61,7 +61,7 @@
       onMessage: { addListener() {} },
     },
     tabs: {
-      query: async () => [{ id: 1, windowId: 1, url: 'https://accounts.google.com/signin/challenge' }],
+      query: async () => [{ id: 1, windowId: 1, url: new URLSearchParams(location.search).get('tab') || 'https://accounts.google.com/signin/challenge' }],
       create: async ({ url }) => window.open(url, '_blank'),
     },
     scripting: { executeScript: async () => [{ result: 'single' }] },

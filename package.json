@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Lightweight, encrypted TOTP authenticator for Chrome.",
+  "description": "kode.in Authenticator: lightweight, encrypted 2FA codes for Chrome. One click to scan a QR on screen.",
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
     "serve": "python -m http.server 5178 --bind 127.0.0.1",
