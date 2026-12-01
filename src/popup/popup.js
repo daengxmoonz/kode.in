@@ -15,7 +15,8 @@ import { settingsUI, openFullSettings } from '../lib/settings-ui.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
-const RING_C = 2 * Math.PI * 10;
+const RING_R = 7.5;
+const RING_C = 2 * Math.PI * RING_R; // keep in sync with @keyframes ring-run in popup.css
 const DAY = 86_400_000;
 
 const app = document.getElementById('app');
@@ -349,10 +350,10 @@ function renderCards() {
 
 function card(entry, isHere) {
   const blur = state.settings.blurLabels;
+  // Thick arc that shrinks as time runs out (no number inside).
   const ring = svgEl('svg', { viewBox: '0 0 24 24', class: 'ring', 'aria-hidden': 'true' });
-  const prog = svgEl('circle', { cx: 12, cy: 12, r: 10, class: 'ring-fg', 'stroke-dasharray': RING_C.toFixed(2) });
-  ring.append(svgEl('circle', { cx: 12, cy: 12, r: 10, class: 'ring-bg' }), prog);
-  const secs = h('span', { class: 'ring-num' });
+  const prog = svgEl('circle', { cx: 12, cy: 12, r: RING_R, class: 'ring-fg', 'stroke-dasharray': RING_C.toFixed(2) });
+  ring.append(prog);
 
   const codeEl = h('div', { class: `code ${entry.type === 'steam' ? 'steam' : ''}` }, ' ');
   const nextEl = h('div', { class: 'next' });
@@ -366,7 +367,7 @@ function card(entry, isHere) {
       entry.counter += 1;
       tick();
     }, { class: 'hotp-btn', size: 16 })
-    : h('div', { class: 'timer' }, ring, secs);
+    : h('div', { class: 'timer' }, ring);
 
   const actions = h('div', { class: 'actions' },
     !IS_WINDOW && iconButton('fill', t('fillTitle'), (ev) => { ev.stopPropagation(); fill(entry); }, { size: 16 }),
@@ -387,8 +388,9 @@ function card(entry, isHere) {
     entry.pinned && h('span', { class: 'pin-dot', title: t('pinned') }),
     entry.issuer && entry.account && h('span', { class: `account ${blur ? 'blur' : ''}` }, entry.account),
     nextEl),
-  h('div', { class: 'code-row' }, codeEl, actions),
-  timer);
+  h('div', { class: 'code-row' }, codeEl),
+  timer,
+  actions); // floats over the label line on hover, never over the code
 
   el.addEventListener('dragstart', (e) => {
     e.dataTransfer.setData('text/kodein-id', entry.id);
@@ -413,7 +415,7 @@ function card(entry, isHere) {
     }
   });
 
-  state.cards.push({ entry, el, codeEl, nextEl, prog, secs, counter: -1, code: '' });
+  state.cards.push({ entry, el, codeEl, nextEl, prog, counter: -1, code: '' });
   return el;
 }
 
@@ -438,6 +440,14 @@ function cardKey(e, entry, el) {
   }
 }
 
+// Digit groups as separate spans so the gap between them is a small, deliberate one
+// (a space character is as wide as a whole digit in some fonts).
+function setCode(el, code) {
+  if (el.dataset.code === code) return;
+  el.dataset.code = code;
+  el.replaceChildren(...prettyCode(code).split(' ').map((g) => h('span', { class: 'g' }, g)));
+}
+
 async function tick() {
   clearTimeout(state.timer);
   const now = Date.now();
@@ -445,13 +455,12 @@ async function tick() {
     const r = await generate(c.entry, now);
     c.code = r.code;
     if (c.entry.type === 'hotp') {
-      c.codeEl.textContent = prettyCode(r.code);
+      setCode(c.codeEl, r.code);
       return;
     }
     const counter = Math.floor(now / 1000 / r.period);
     const low = r.remaining <= 5;
-    c.codeEl.textContent = prettyCode(r.code);
-    c.secs.textContent = Math.ceil(r.remaining);
+    setCode(c.codeEl, r.code);
     c.el.classList.toggle('expiring', low);
     c.nextEl.textContent = low && state.settings.showNext ? `→ ${prettyCode(r.next)}` : '';
     if (counter !== c.counter) {

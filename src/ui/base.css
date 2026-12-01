@@ -1,16 +1,16 @@
 /* kode.in design tokens + shared components. Dark first, light follows the system. */
 
-/* Noto Sans Mono (OFL-1.1, Google; successor of Droid Sans Mono) for the codes, bundled locally. */
+/* Google Sans (OFL-1.1, Google) for the codes, bundled locally. */
 @font-face {
-  font-family: "Noto Sans Mono";
-  src: url("fonts/noto-sans-mono-400.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("fonts/google-sans-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: block;
 }
 
 :root {
-  --code-font: "Noto Sans Mono", "Droid Sans Mono", Consolas, monospace;
+  --code-font: "Google Sans", "Segoe UI", system-ui, sans-serif;
   --bg: #0c0c10;
   --surface: #15151b;
   --surface-2: #1d1d25;
