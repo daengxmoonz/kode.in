@@ -2,7 +2,7 @@ body { font-size: 14px; min-height: 100vh; }
 #app { max-width: 980px; margin: 0 auto; padding: 0 24px 60px; }
 
 .opt-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 20px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--brand-font); font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
 
 .opt-layout { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: start; }
 .opt-nav { position: sticky; top: 20px; display: grid; gap: 2px; }

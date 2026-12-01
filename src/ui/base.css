@@ -1,6 +1,6 @@
 /* kode.in design tokens + shared components. Dark first, light follows the system. */
 
-/* Google Sans (OFL-1.1, Google) for the codes, bundled locally. */
+/* Google Sans (OFL-1.1, Google), bundled locally: 400 for the codes, 700 for the kode.in wordmark. */
 @font-face {
   font-family: "Google Sans";
   src: url("fonts/google-sans-400.woff2") format("woff2");
@@ -8,8 +8,17 @@
   font-style: normal;
   font-display: block;
 }
+@font-face {
+  font-family: "Google Sans";
+  src: url("fonts/google-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
 
 :root {
+  /* Wordmark: San Francisco on Apple devices (-apple-system), Google Sans everywhere else. */
+  --brand-font: -apple-system, BlinkMacSystemFont, "Google Sans", "Segoe UI", system-ui, sans-serif;
   --code-font: "Google Sans", "Segoe UI", system-ui, sans-serif;
   --bg: #131314;
   --surface: #1e1f20;

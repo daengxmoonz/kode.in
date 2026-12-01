@@ -1,4 +1,4 @@
-# kode.in – 2FA Codes in One Click
+# kode.in Authenticator – 2FA Codes in One Click
 
 A lightweight, encrypted 2FA authenticator for Chrome. One click to scan the QR on screen.
 
@@ -38,7 +38,7 @@ npm run zip                 # dist/kode.in-<version>.zip for the Web Store
 
 - [jsQR](https://github.com/cozmo/jsQR) 1.4.0, Apache-2.0 (`vendor/jsqr.mjs`, loaded only when scanning)
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, MIT (`vendor/qrcode.mjs`, loaded only when showing a QR)
-- [Google Sans](https://fonts.google.com/specimen/Google+Sans), OFL-1.1 (`src/ui/fonts/`, the code digits)
+- [Google Sans](https://fonts.google.com/specimen/Google+Sans), OFL-1.1 (`src/ui/fonts/`, the code digits and the kode.in wordmark on Windows/Linux)
 - Brand logos, bundled locally in `src/lib/services.js` (regenerate with `node scripts/services.mjs <folder>`, see the script header). Brand names and logos belong to their owners.
   - [gilbarbara/logos](https://github.com/gilbarbara/logos) via `@iconify-json/logos`, CC0-1.0 (full-colour logos)
   - [Devicon](https://github.com/devicons/devicon) via `@iconify-json/devicon`, MIT
