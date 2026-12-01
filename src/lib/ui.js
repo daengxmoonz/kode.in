@@ -1,6 +1,32 @@
 // Shared UI pieces for the popup and the options page.
 import { t } from './i18n.js';
-import { h, icon, iconButton } from './dom.js';
+import { h, icon, iconButton, svgEl } from './dom.js';
+import { BRANDS } from './brands.js';
+import { brandColor, brandSlug, monogram } from './domains.js';
+
+/** Brand logo for known services (bundled Simple Icons), otherwise a coloured initial. */
+export function avatar(entry) {
+  const name = entry.issuer || entry.account;
+  const path = BRANDS[brandSlug(entry.issuer)];
+  let mark;
+  if (path) {
+    mark = svgEl('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': 'true' });
+    mark.append(svgEl('path', { d: path, fill: 'currentColor' }));
+  }
+  return h('div', { class: `avatar ${path ? 'logo' : ''}`, style: { '--c': brandColor(name) } }, mark || monogram(entry.issuer, entry.account));
+}
+
+/** Theme: 'system' | 'light' | 'dark'. Cached in localStorage so pages paint in the right theme at once. */
+export function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+  else delete root.dataset.theme;
+  try {
+    localStorage.setItem('kodein-theme', theme || 'system');
+  } catch {
+    // storage unavailable; the setting still applies for this page
+  }
+}
 
 let toastTimer = 0;
 export function toast(message, { kind = '', action, onAction, duration = 2600 } = {}) {

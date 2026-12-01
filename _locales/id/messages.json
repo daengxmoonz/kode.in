@@ -317,6 +317,24 @@
   "optTitle": {
     "message": "Pengaturan kode.in"
   },
+  "navAppearance": {
+    "message": "Tampilan"
+  },
+  "theme": {
+    "message": "Tema"
+  },
+  "themeHint": {
+    "message": "Sistem mengikuti mode terang/gelap Windows."
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Terang"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
   "navSecurity": {
     "message": "Keamanan"
   },

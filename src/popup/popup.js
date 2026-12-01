@@ -5,12 +5,12 @@ import { getSettings, updateSettings } from '../lib/settings.js';
 import { generate, codeAt, prettyCode, clearKeyCache } from '../lib/otp.js';
 import { normalizeEntry, entriesFromText, mergeEntries } from '../lib/otpauth.js';
 import { isValidBase32 } from '../lib/base32.js';
-import { brandColor, monogram, domainStatus, registrableDomain } from '../lib/domains.js';
+import { domainStatus, registrableDomain } from '../lib/domains.js';
 import { passwordScore } from '../lib/crypto.js';
 import { decodeBlob, loadJsQR } from '../lib/qr.js';
 import { fillOtpInPage } from '../lib/fill.js';
 import { unlockWithHello } from '../lib/hello.js';
-import { toast, confirmDialog, passwordField } from '../lib/ui.js';
+import { toast, confirmDialog, passwordField, avatar, applyTheme } from '../lib/ui.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
@@ -35,6 +35,7 @@ if (IS_WINDOW) document.body.classList.add('is-window');
 
 async function boot() {
   state.settings = await getSettings();
+  applyTheme(state.settings.theme);
   if (!(await vault.isSetup())) return renderSetup();
   if (!(await vault.isUnlocked())) return renderLock();
   await openList();
@@ -378,12 +379,14 @@ function card(entry, isHere) {
     onClick: () => copy(entry),
     onKeydown: (e) => cardKey(e, entry, el),
   },
-  h('div', { class: 'avatar', style: { '--c': brandColor(entry.issuer || entry.account) } }, monogram(entry.issuer, entry.account)),
+  // Layout: small, quiet label line on top; the code is the hero.
+  avatar(entry),
   h('div', { class: 'meta' },
-    h('div', { class: 'issuer' }, entry.issuer || entry.account || t('noName'), entry.pinned && h('span', { class: 'pin-dot', title: t('pinned') })),
-    entry.issuer && entry.account && h('div', { class: `account ${blur ? 'blur' : ''}` }, entry.account)),
-  timer,
-  h('div', { class: 'code-row' }, codeEl, nextEl, actions));
+    h('span', { class: 'issuer' }, entry.issuer || entry.account || t('noName')),
+    entry.pinned && h('span', { class: 'pin-dot', title: t('pinned') }),
+    entry.issuer && entry.account && h('span', { class: `account ${blur ? 'blur' : ''}` }, entry.account)),
+  h('div', { class: 'code-row' }, codeEl, nextEl, actions),
+  timer);
 
   el.addEventListener('dragstart', (e) => {
     e.dataTransfer.setData('text/kodein-id', entry.id);
@@ -860,6 +863,7 @@ chrome.storage.onChanged?.addListener(async (changes, area) => {
     }
   } else if (area === 'local' && changes.settings) {
     state.settings = await getSettings();
+    applyTheme(state.settings.theme);
   }
 });
 

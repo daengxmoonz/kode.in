@@ -127,6 +127,12 @@ const S = {
 
   // options
   optTitle: ['kode.in settings', 'Pengaturan kode.in'],
+  navAppearance: ['Appearance', 'Tampilan'],
+  theme: ['Theme', 'Tema'],
+  themeHint: ['System follows your Windows light/dark setting.', 'Sistem mengikuti mode terang/gelap Windows.'],
+  themeSystem: ['System', 'Sistem'],
+  themeLight: ['Light', 'Terang'],
+  themeDark: ['Dark', 'Gelap'],
   navSecurity: ['Security', 'Keamanan'],
   navBackup: ['Backup & import', 'Backup & impor'],
   navTrash: ['Trash', 'Sampah'],

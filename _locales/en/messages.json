@@ -317,6 +317,24 @@
   "optTitle": {
     "message": "kode.in settings"
   },
+  "navAppearance": {
+    "message": "Appearance"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeHint": {
+    "message": "System follows your Windows light/dark setting."
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
   "navSecurity": {
     "message": "Security"
   },

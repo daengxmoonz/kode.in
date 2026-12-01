@@ -42,10 +42,11 @@ body.is-window #app { height: 100vh; max-height: none; }
 .list { list-style: none; margin: 0; padding: 2px 12px 14px; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .section { display: flex; align-items: center; gap: 5px; padding: 6px 4px 0; font-size: 11px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .07em; }
 
+/* Card: quiet label line on top, the code is the hero. Avatar and timer span both rows. */
 .card {
-  position: relative; display: grid; grid-template-columns: 34px 1fr auto; grid-template-rows: auto auto;
-  column-gap: 11px; row-gap: 2px; align-items: center;
-  padding: 11px 12px 10px; border-radius: var(--radius); background: var(--surface);
+  position: relative; display: grid; grid-template-columns: 36px 1fr auto; grid-template-rows: auto auto;
+  column-gap: 12px; row-gap: 1px; align-items: center;
+  padding: 11px 12px 11px 12px; border-radius: var(--radius); background: var(--surface);
   border: 1px solid var(--border); cursor: pointer; outline: none;
   transition: background .15s, border-color .15s, transform .1s;
 }
@@ -57,18 +58,22 @@ body.is-window #app { height: 100vh; max-height: none; }
 .card.drop-target { box-shadow: 0 -2px 0 0 var(--accent); }
 
 .avatar {
-  grid-row: 1; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-  font-weight: 700; font-size: 15px; color: var(--c);
-  background: color-mix(in srgb, var(--c) 16%, transparent);
+  grid-column: 1; grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+  font-weight: 700; font-size: 15px; color: color-mix(in srgb, var(--c) 82%, var(--text));
+  background: color-mix(in srgb, var(--c) 14%, transparent);
 }
-.meta { min-width: 0; }
-.issuer { display: flex; align-items: center; gap: 6px; font-weight: 650; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pin-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
-.account { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: filter .2s; }
-.account.blur { filter: blur(5px); }
+.meta {
+  grid-column: 2; grid-row: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px;
+  font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden;
+}
+.issuer { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--muted); }
+.pin-dot { align-self: center; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+.account { min-width: 0; color: var(--faint); overflow: hidden; text-overflow: ellipsis; transition: filter .2s; }
+.account::before { content: "·"; margin-right: 6px; }
+.account.blur { filter: blur(4px); }
 .card:hover .account.blur, .card:focus-visible .account.blur { filter: none; }
 
-.timer { position: relative; width: 30px; height: 30px; display: grid; place-items: center; }
+.timer { grid-column: 3; grid-row: 1 / 3; position: relative; width: 32px; height: 32px; display: grid; place-items: center; }
 .ring { position: absolute; inset: 0; transform: rotate(-90deg) scaleY(-1); }
 .ring-bg, .ring-fg { fill: none; stroke-width: 2.4; }
 .ring-bg { stroke: var(--surface-3); }
@@ -77,12 +82,12 @@ body.is-window #app { height: 100vh; max-height: none; }
 .card.expiring .ring-fg { stroke: var(--danger); }
 .card.expiring .ring-num { color: var(--danger); }
 @keyframes ring-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 62.83; } }
-.hotp-btn { width: 30px; height: 30px; }
+.hotp-btn { grid-column: 3; grid-row: 1 / 3; width: 32px; height: 32px; }
 
-.code-row { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; min-width: 0; padding-left: 45px; position: relative; }
+.code-row { grid-column: 2; grid-row: 2; display: flex; align-items: baseline; gap: 10px; min-width: 0; position: relative; }
 .code {
   flex: none; white-space: nowrap;
-  font: 600 25px/1.15 var(--mono); letter-spacing: .02em; color: var(--text);
+  font: 650 30px/1.12 var(--mono); letter-spacing: .03em; color: var(--text);
   font-variant-numeric: tabular-nums; transition: color .2s;
 }
 .code.steam { letter-spacing: .12em; }
@@ -91,7 +96,7 @@ body.is-window #app { height: 100vh; max-height: none; }
 
 /* Actions float over the right end of the code row, so they never push the code onto two lines. */
 .actions {
-  position: absolute; right: -4px; bottom: -3px; display: flex; gap: 0; padding-left: 14px;
+  position: absolute; right: -2px; bottom: 1px; display: flex; gap: 0; padding-left: 14px;
   background: linear-gradient(to right, transparent, var(--surface-2) 14px);
   opacity: 0; transform: translateX(4px); transition: opacity .15s, transform .15s; pointer-events: none;
 }
@@ -162,9 +167,6 @@ body.dragging-file .dropzone { display: grid; }
 .adv-body { padding-bottom: 12px; }
 .advanced .grid2 { padding-bottom: 0; }
 
-.segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 11px; background: var(--surface-2); }
-.segmented button { height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
-.segmented button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
 
 .advanced { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 12px; }
 .advanced summary { cursor: pointer; padding: 10px 0; font-size: 12.5px; font-weight: 600; color: var(--muted); list-style: none; }

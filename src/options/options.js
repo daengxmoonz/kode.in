@@ -1,10 +1,9 @@
 import { t, errorText } from '../lib/i18n.js';
 import { h, icon, clear, logo, svgEl } from '../lib/dom.js';
-import { toast, confirmDialog, passwordField } from '../lib/ui.js';
+import { toast, confirmDialog, passwordField, avatar, applyTheme } from '../lib/ui.js';
 import * as vault from '../lib/vault.js';
 import { getSettings, updateSettings } from '../lib/settings.js';
 import { buildOtpauth, mergeEntries, entriesFromText } from '../lib/otpauth.js';
-import { brandColor, monogram } from '../lib/domains.js';
 import { createBackup, openBackup, parseImport } from '../lib/backup.js';
 import { decodeBlob, loadJsQR } from '../lib/qr.js';
 import { helloAvailable, enableHello } from '../lib/hello.js';
@@ -19,6 +18,7 @@ let settings = null;
 
 async function boot() {
   settings = await getSettings();
+  applyTheme(settings.theme);
   if (!(await vault.isSetup())) return renderMessage(t('err_no_vault'));
   if (!(await vault.isUnlocked())) return renderUnlock();
   await render();
@@ -61,6 +61,7 @@ async function render() {
   await vault.touch();
   const data = await vault.loadData();
   const nav = [
+    ['appearance', 'eye', t('navAppearance')],
     ['security', 'shield', t('navSecurity')],
     ['backup', 'download', t('navBackup')],
     ['trash', 'trash', `${t('navTrash')}${data.trash.length ? ` · ${data.trash.length}` : ''}`],
@@ -69,6 +70,7 @@ async function render() {
   shell(h('div', { class: 'opt-layout' },
     h('nav', { class: 'opt-nav' }, nav.map(([id, ic, label]) => h('a', { href: `#${id}` }, icon(ic, 16), label))),
     h('main', { class: 'opt-main' },
+      appearanceSection(),
       await securitySection(),
       backupSection(data),
       trashSection(data),
@@ -122,8 +124,26 @@ function ago(ts) {
   return rtf.format(days, 'day');
 }
 
-function avatar(e) {
-  return h('div', { class: 'avatar', style: { '--c': brandColor(e.issuer || e.account) } }, monogram(e.issuer, e.account));
+
+// ---------------------------------------------------------------- appearance
+
+function appearanceSection() {
+  const choices = [['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]];
+  const seg = h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': t('theme') },
+    choices.map(([value, label]) => h('button', {
+      type: 'button', role: 'radio', class: settings.theme === value ? 'on' : '', 'aria-checked': String(settings.theme === value),
+      onClick: async (e) => {
+        seg.querySelectorAll('button').forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); });
+        e.currentTarget.classList.add('on');
+        e.currentTarget.setAttribute('aria-checked', 'true');
+        applyTheme(value);
+        await save({ theme: value });
+      },
+    }, label)));
+  return panel('appearance', 'eye', t('navAppearance'), null,
+    settingRow(t('theme'), t('themeHint'), seg),
+    settingRow(t('blurLabels'), t('blurLabelsHint'), toggle(settings.blurLabels, (v) => save({ blurLabels: v }))),
+    settingRow(t('showNext'), t('showNextHint'), toggle(settings.showNext, (v) => save({ showNext: v }))));
 }
 
 // ---------------------------------------------------------------- security
@@ -176,8 +196,6 @@ async function securitySection() {
   return panel('security', 'shield', t('navSecurity'), t('lockoutInfo'),
     settingRow(t('autoLock'), t('autoLockHint'), select(lockOpts, settings.autoLockMin, (v) => save({ autoLockMin: v }))),
     settingRow(t('clipClear'), t('clipClearHint'), select(clipOpts, settings.clipboardClearSec, (v) => save({ clipboardClearSec: v }))),
-    settingRow(t('blurLabels'), t('blurLabelsHint'), toggle(settings.blurLabels, (v) => save({ blurLabels: v }))),
-    settingRow(t('showNext'), t('showNextHint'), toggle(settings.showNext, (v) => save({ showNext: v }))),
     helloBox,
     h('div', { class: 'setting column' }, h('div', { class: 'setting-title' }, t('changePw')), pwForm));
 }

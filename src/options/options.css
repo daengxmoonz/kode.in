@@ -49,7 +49,7 @@ body { font-size: 14px; min-height: 100vh; }
 .acct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .acct { display: flex; align-items: center; gap: 12px; padding: 8px 8px; border-radius: 12px; }
 .acct:hover { background: var(--surface-2); }
-.avatar { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.avatar { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: color-mix(in srgb, var(--c) 82%, var(--text)); background: color-mix(in srgb, var(--c) 14%, transparent); }
 .qr-slot:not(:empty) { padding: 10px 8px 16px 54px; }
 .qr { width: 196px; height: 196px; border-radius: 12px; display: block; }
 

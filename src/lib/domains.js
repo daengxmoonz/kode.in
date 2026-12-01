@@ -4,7 +4,7 @@ const SERVICES = [
   ['google', ['google.com'], '#4285F4'],
   ['gmail', ['google.com'], '#EA4335'],
   ['youtube', ['google.com', 'youtube.com'], '#FF0000'],
-  ['github', ['github.com'], '#8B949E'],
+  ['github', ['github.com'], 'var(--text)'],
   ['gitlab', ['gitlab.com'], '#FC6D26'],
   ['microsoft', ['microsoft.com', 'live.com', 'microsoftonline.com'], '#00A4EF'],
   ['outlook', ['live.com', 'microsoft.com'], '#0078D4'],
@@ -15,7 +15,7 @@ const SERVICES = [
   ['whatsapp', ['whatsapp.com'], '#25D366'],
   ['linkedin', ['linkedin.com'], '#0A66C2'],
   ['twitter', ['x.com', 'twitter.com'], '#1D9BF0'],
-  ['x', ['x.com', 'twitter.com'], '#A0A0A0'],
+  ['x', ['x.com', 'twitter.com'], 'var(--text)'],
   ['tiktok', ['tiktok.com'], '#FE2C55'],
   ['discord', ['discord.com'], '#5865F2'],
   ['slack', ['slack.com'], '#4A154B'],
@@ -27,15 +27,15 @@ const SERVICES = [
   ['cloudflare', ['cloudflare.com'], '#F38020'],
   ['digitalocean', ['digitalocean.com'], '#0080FF'],
   ['hetzner', ['hetzner.com'], '#D50C2D'],
-  ['vercel', ['vercel.com'], '#A0A0A0'],
+  ['vercel', ['vercel.com'], 'var(--text)'],
   ['netlify', ['netlify.com'], '#00C7B7'],
   ['npm', ['npmjs.com'], '#CB3837'],
   ['docker', ['docker.com'], '#2496ED'],
   ['atlassian', ['atlassian.com', 'atlassian.net'], '#0052CC'],
-  ['notion', ['notion.so'], '#A0A0A0'],
+  ['notion', ['notion.so'], 'var(--text)'],
   ['figma', ['figma.com'], '#F24E1E'],
   ['dropbox', ['dropbox.com'], '#0061FF'],
-  ['apple', ['apple.com', 'icloud.com'], '#A0A0A0'],
+  ['apple', ['apple.com', 'icloud.com'], 'var(--text)'],
   ['paypal', ['paypal.com'], '#0070E0'],
   ['proton', ['proton.me'], '#6D4AFF'],
   ['bitwarden', ['bitwarden.com'], '#175DDC'],
@@ -47,11 +47,20 @@ const SERVICES = [
   ['steam', ['steampowered.com', 'steamcommunity.com'], '#66C0F4'],
   ['battle.net', ['battle.net', 'blizzard.com'], '#148EFF'],
   ['blizzard', ['battle.net', 'blizzard.com'], '#148EFF'],
-  ['epic games', ['epicgames.com'], '#A0A0A0'],
+  ['epic games', ['epicgames.com'], 'var(--text)'],
   ['zoom', ['zoom.us'], '#2D8CFF'],
 ];
 
 const PALETTE = ['#7C6CFF', '#38BDF8', '#34D399', '#F472B6', '#FBBF24', '#F87171', '#A78BFA', '#2DD4BF'];
+
+// Issuer keyword -> Simple Icons slug, when it differs from the keyword itself.
+const ICON_SLUG = { twitter: 'x', 'battle.net': 'battledotnet', blizzard: 'battledotnet', 'epic games': 'epicgames' };
+
+/** Simple Icons slug for an issuer, or '' (the caller checks whether that icon is bundled). */
+export function brandSlug(issuer) {
+  const svc = findService(issuer);
+  return svc ? ICON_SLUG[svc[0]] || svc[0] : '';
+}
 
 function findService(issuer) {
   const s = String(issuer || '').trim().toLowerCase();

@@ -35,6 +35,7 @@ npm run zip                 # dist/kode.in-<version>.zip for the Web Store
 
 - [jsQR](https://github.com/cozmo/jsQR) 1.4.0, Apache-2.0 (`vendor/jsqr.mjs`, loaded only when scanning)
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, MIT (`vendor/qrcode.mjs`, loaded only when showing a QR)
+- [Simple Icons](https://simpleicons.org) 16.30.0, CC0-1.0 (`src/lib/brands.js`, 37 brand marks bundled locally; regenerate with `node scripts/brands.mjs <simple-icons folder>`). Brand names and logos belong to their owners.
 
 ## License
 

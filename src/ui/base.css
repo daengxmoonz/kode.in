@@ -25,8 +25,9 @@
   color-scheme: dark;
 }
 
+/* Light theme: when chosen explicitly, or when following a light system theme. */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --bg: #f6f6f9;
     --surface: #ffffff;
     --surface-2: #f0f0f5;
@@ -45,6 +46,25 @@
     --shadow: 0 10px 30px rgba(20, 20, 40, 0.14);
     color-scheme: light;
   }
+}
+:root[data-theme="light"] {
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --surface-3: #e7e7ee;
+  --border: rgba(16, 16, 32, 0.08);
+  --border-strong: rgba(16, 16, 32, 0.15);
+  --text: #16161d;
+  --muted: #6c6c7a;
+  --faint: #a3a3b0;
+  --accent: #6a58f0;
+  --accent-2: #5a47e6;
+  --accent-soft: rgba(106, 88, 240, 0.11);
+  --danger: #e5384b;
+  --danger-soft: rgba(229, 56, 75, 0.1);
+  --ok: #12a46a;
+  --shadow: 0 10px 30px rgba(20, 20, 40, 0.14);
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -140,6 +160,10 @@ kbd {
   border: 1px solid var(--border-strong); border-bottom-width: 2px;
   border-radius: 5px; padding: 1px 5px;
 }
+
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: 11px; background: var(--surface-2); }
+.segmented button { height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.segmented button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
 
 /* ---------- toast ---------- */
 .toast {
