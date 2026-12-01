@@ -1,0 +1,39 @@
+# kode.in
+
+A lightweight, encrypted 2FA authenticator for Chrome. One click to scan the QR on screen.
+
+- **Scan in one click.** The screen is checked for a QR first; only if none is found do you draw a box around it. You can also paste or drop a QR image.
+- **Encrypted by default.** AES-256-GCM with a key derived from your master password (PBKDF2-SHA256, 600k iterations). Unlocked keys live only in memory and are gone when the browser closes.
+- **Phishing warning.** Each account knows its website. Filling a Google code on `g00gle-login.xyz` asks you first.
+- **Minimal permissions.** `activeTab`, `scripting`, `storage`, `offscreen`, `alarms`. No access to your sites until you click.
+- **Fast to use.** The popup opens straight into search: type, press Enter, and the code is copied. Shift+Enter fills it into the page. Accounts for the site you are on appear first.
+- **Imports** from Google Authenticator (export QR), Aegis (plain JSON), 2FAS and `otpauth://` links. **Exports** to an encrypted backup file or a QR per account.
+- TOTP (SHA-1/256/512, 6–8 digits, any period), HOTP, Steam Guard and Battle.net.
+- Auto-lock, clipboard clearing, brute-force backoff, blurred account names, 30-day trash, Windows Hello unlock, Indonesian and English.
+
+## Install (development)
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and pick this folder.
+3. Pin kode.in and press `Alt+Shift+K`.
+
+## Development
+
+No build step: the extension runs straight from `src/`.
+
+```sh
+npm test                    # unit tests (Node 20+)
+node scripts/locales.mjs    # regenerate _locales from scripts/locales.mjs
+npm run zip                 # dist/kode.in-<version>.zip for the Web Store
+```
+
+`dev/popup.html` and `dev/options.html` render the UI in a normal tab with a fake `chrome` API, which is handy for design work. They are not part of the package.
+
+## Third-party code
+
+- [jsQR](https://github.com/cozmo/jsQR) 1.4.0, Apache-2.0 (`vendor/jsqr.mjs`, loaded only when scanning)
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, MIT (`vendor/qrcode.mjs`, loaded only when showing a QR)
+
+## License
+
+MIT

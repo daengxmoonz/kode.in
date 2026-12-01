@@ -10,6 +10,7 @@ import { passwordScore } from '../lib/crypto.js';
 import { decodeBlob, loadJsQR } from '../lib/qr.js';
 import { fillOtpInPage } from '../lib/fill.js';
 import { unlockWithHello } from '../lib/hello.js';
+import { toast, confirmDialog, passwordField } from '../lib/ui.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
@@ -90,55 +91,6 @@ function authShell(title, subtitle, ...body) {
   return h('main', { class: 'auth' },
     h('div', { class: 'auth-head' }, logo(40), h('h1', {}, title), subtitle && h('p', { class: 'muted' }, subtitle)),
     ...body);
-}
-
-let toastTimer = 0;
-function toast(message, { kind = '', action, onAction, duration = 2600 } = {}) {
-  document.querySelector('.toast')?.remove();
-  clearTimeout(toastTimer);
-  const el = h('div', { class: `toast ${kind}`, role: 'status' },
-    kind === 'error' ? icon('alert', 16) : kind === 'ok' ? icon('check', 16) : null,
-    h('span', {}, message),
-    action && h('button', { type: 'button', class: 'toast-action', onClick: () => { el.remove(); onAction(); } }, action));
-  document.body.append(el);
-  toastTimer = setTimeout(() => {
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 200);
-  }, duration);
-}
-
-function confirmDialog({ title, body, confirm, cancel = t('cancel'), danger = false }) {
-  return new Promise((resolve) => {
-    const close = (v) => {
-      overlay.remove();
-      resolve(v);
-    };
-    const ok = h('button', { type: 'button', class: `btn ${danger ? 'danger' : 'primary'}`, onClick: () => close(true) }, confirm);
-    const overlay = h('div', { class: 'modal-backdrop', onClick: (e) => e.target === overlay && close(false) },
-      h('div', { class: 'modal', role: 'alertdialog', 'aria-modal': 'true' },
-        h('div', { class: `modal-icon ${danger ? 'danger' : ''}` }, icon('alert', 20)),
-        h('h2', {}, title),
-        h('p', { class: 'muted' }, body),
-        h('div', { class: 'modal-actions' }, h('button', { type: 'button', class: 'btn ghost', onClick: () => close(false) }, cancel), ok)));
-    overlay.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        close(false);
-      }
-    });
-    document.body.append(overlay);
-    ok.focus();
-  });
-}
-
-function passwordField(placeholder, autocomplete = 'current-password') {
-  const input = h('input', { type: 'password', class: 'input', placeholder, autocomplete, spellcheck: 'false', required: true });
-  const toggle = iconButton('eye', t('showPassword'), () => {
-    const show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    toggle.replaceChildren(icon(show ? 'eyeOff' : 'eye', 16));
-  }, { size: 16, class: 'in-field' });
-  return { input, el: h('div', { class: 'field-wrap' }, input, toggle) };
 }
 
 // ---------------------------------------------------------------- setup
