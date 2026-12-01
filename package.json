@@ -1,0 +1,12 @@
+{
+  "name": "kode.in",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight, encrypted TOTP authenticator for Chrome.",
+  "scripts": {
+    "test": "node --test",
+    "zip": "powershell -NoProfile -File scripts/package.ps1"
+  },
+  "license": "MIT"
+}
