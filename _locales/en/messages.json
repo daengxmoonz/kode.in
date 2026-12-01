@@ -278,6 +278,27 @@
   "group": {
     "message": "Folder"
   },
+  "iconLabel": {
+    "message": "Icon"
+  },
+  "iconChange": {
+    "message": "Change icon"
+  },
+  "iconPickTitle": {
+    "message": "Choose an icon"
+  },
+  "iconSearchPh": {
+    "message": "Search logos…"
+  },
+  "iconAuto": {
+    "message": "Automatic (from the service name)"
+  },
+  "iconUpload": {
+    "message": "Upload a picture"
+  },
+  "iconUploadHint": {
+    "message": "First tile: automatic. Second: upload a picture, or paste one with Ctrl+V. Pictures are cropped square and stored encrypted."
+  },
   "groupPh": {
     "message": "e.g. Work"
   },

@@ -12,6 +12,17 @@ function clampInt(v, min, max, fallback) {
   return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
 }
 
+/**
+ * Custom icon: '' (automatic from the service name), 'brand:<slug>' (a bundled logo)
+ * or 'img:data:image/...' (a small picture the user uploaded, kept inside the encrypted vault).
+ */
+export function normalizeIcon(value) {
+  const v = String(value || '');
+  if (/^brand:[a-z0-9]+$/.test(v)) return v;
+  if (v.length < 60_000 && /^img:data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(v)) return v;
+  return '';
+}
+
 /** Fill in defaults and validate. Throws on an unusable secret. */
 export function normalizeEntry(raw) {
   const secret = normalizeBase32(raw.secret);
@@ -34,6 +45,7 @@ export function normalizeEntry(raw) {
     counter: clampInt(raw.counter, 0, Number.MAX_SAFE_INTEGER, 0),
     domain: raw.domain != null ? String(raw.domain).trim().toLowerCase() : guessDomain(issuer),
     group: String(raw.group || '').trim().slice(0, 40),
+    icon: normalizeIcon(raw.icon),
     pinned: !!raw.pinned,
     createdAt: raw.createdAt || Date.now(),
   };

@@ -13,8 +13,8 @@ export async function createBackup(entries, password) {
   if (!password || password.length < 8) throw fail('weak-password');
   const salt = randomBytes(16);
   const key = await passwordKey(password, salt);
-  const clean = entries.map(({ id, type, issuer, account, secret, algorithm, digits, period, counter, domain, group, pinned }) => (
-    { id, type, issuer, account, secret, algorithm, digits, period, counter, domain, group, pinned }));
+  const clean = entries.map(({ id, type, issuer, account, secret, algorithm, digits, period, counter, domain, group, pinned, icon }) => (
+    { id, type, issuer, account, secret, algorithm, digits, period, counter, domain, group, pinned, icon }));
   return {
     format: FORMAT,
     v: 1,

@@ -210,7 +210,22 @@ kbd {
 .acct { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; }
 .acct:hover { background: var(--surface-2); }
 .acct .avatar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; font: 500 21px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text)); }
+.acct .avatar.img img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; display: block; }
 .qr { width: 196px; height: 196px; border-radius: 12px; display: block; }
+
+/* ---------- icon picker ---------- */
+.icon-modal { max-width: 340px; gap: 10px; }
+.icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-height: 264px; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.icon-tile {
+  aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  display: grid; place-items: center; color: var(--muted);
+}
+.icon-tile:hover, .icon-tile:focus-visible { background: var(--surface-2); }
+.icon-tile.auto, .icon-tile.upload { border: 1px dashed var(--border-strong); }
+.icon-tile .avatar {
+  grid-row: auto; grid-column: auto; width: 24px; height: 24px; display: grid; place-items: center;
+  font: 500 20px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text));
+}
 
 .danger-panel { border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
 .danger-panel .setting { border-top: 0; padding: 0; }

@@ -1,19 +1,104 @@
 // Shared UI pieces for the popup and the options page.
 import { t } from './i18n.js';
 import { h, icon, iconButton, svgEl } from './dom.js';
-import { BRANDS } from './brands.js';
-import { brandColor, brandSlug, monogram } from './domains.js';
+import { brandColor, brandSlug, brandPath, serviceByIcon, monogram, iconChoices } from './domains.js';
 
-/** Brand logo for known services (bundled Simple Icons), otherwise a coloured initial. */
+function brandMark(path, size = 24) {
+  const svg = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': 'true' });
+  svg.append(svgEl('path', { d: path, fill: 'currentColor' }));
+  return svg;
+}
+
+/**
+ * Account icon: the user's own choice if set (a bundled logo or an uploaded picture),
+ * otherwise the logo of the recognised service, otherwise a coloured initial.
+ */
 export function avatar(entry) {
   const name = entry.issuer || entry.account;
-  const path = BRANDS[brandSlug(entry.issuer)];
-  let mark;
-  if (path) {
-    mark = svgEl('svg', { viewBox: '0 0 24 24', width: 24, height: 24, 'aria-hidden': 'true' });
-    mark.append(svgEl('path', { d: path, fill: 'currentColor' }));
+  const custom = entry.icon || '';
+  if (custom.startsWith('img:')) {
+    return h('div', { class: 'avatar img' }, h('img', { src: custom.slice(4), alt: '', draggable: false }));
   }
-  return h('div', { class: `avatar ${path ? 'logo' : ''}`, style: { '--c': brandColor(name) } }, mark || monogram(entry.issuer, entry.account));
+  const chosen = custom.startsWith('brand:') ? custom.slice(6) : '';
+  const slug = chosen || brandSlug(entry.issuer);
+  const path = brandPath(slug);
+  const color = chosen ? serviceByIcon(chosen)?.color || brandColor(name) : brandColor(name);
+  return h('div', { class: `avatar ${path ? 'logo' : ''}`, style: { '--c': color } }, path ? brandMark(path) : monogram(entry.issuer, entry.account));
+}
+
+// Uploaded pictures are cropped to a 64px square and stored as a small PNG inside the vault.
+async function imageToIcon(blob) {
+  const bmp = await createImageBitmap(blob);
+  const side = Math.min(bmp.width, bmp.height);
+  const canvas = new OffscreenCanvas(64, 64);
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 64, 64);
+  bmp.close();
+  const out = await canvas.convertToBlob({ type: 'image/png' });
+  const bytes = new Uint8Array(await out.arrayBuffer());
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return `img:data:image/png;base64,${btoa(bin)}`;
+}
+
+/**
+ * Icon picker. Resolves to '' (automatic), 'brand:<slug>', 'img:data:…', or null when cancelled.
+ * Pasting an image (Ctrl+V) also works while it is open.
+ */
+export function pickIcon(entry) {
+  return new Promise((resolve) => {
+    const close = (v) => {
+      overlay.remove();
+      resolve(v);
+    };
+    const all = iconChoices();
+    const grid = h('div', { class: 'icon-grid', role: 'listbox' });
+    const fromFile = async (file) => {
+      if (!file?.type.startsWith('image/')) return;
+      try {
+        close(await imageToIcon(file));
+      } catch {
+        toast(t('err_generic'), { kind: 'error' });
+      }
+    };
+    const file = h('input', { type: 'file', accept: 'image/*', hidden: true, onChange: (e) => fromFile(e.target.files[0]) });
+    const tile = (label, content, value, extra = '') => h('button', {
+      type: 'button', class: `icon-tile ${extra}`, title: label, 'aria-label': label, onClick: () => (value === null ? file.click() : close(value)),
+    }, content);
+    const paint = (q) => {
+      const query = q.trim().toLowerCase();
+      const list = query ? all.filter((c) => c.name.toLowerCase().includes(query)) : all;
+      grid.replaceChildren(
+        tile(t('iconAuto'), avatar({ ...entry, icon: '' }), '', 'auto'),
+        tile(t('iconUpload'), icon('upload', 20), null, 'upload'),
+        ...list.map((c) => tile(c.name, h('span', { class: 'avatar logo', style: { '--c': c.color || 'var(--text)' } }, brandMark(brandPath(c.icon))), `brand:${c.icon}`)),
+      );
+    };
+    const search = h('input', { class: 'input', type: 'search', placeholder: t('iconSearchPh'), onInput: (e) => paint(e.target.value) });
+    const overlay = h('div', { class: 'modal-backdrop', onClick: (e) => e.target === overlay && close(null) },
+      h('div', { class: 'modal icon-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('iconPickTitle') },
+        h('div', { class: 'row between' }, h('h2', {}, t('iconPickTitle')), iconButton('x', t('cancel'), () => close(null), { size: 16 })),
+        search, grid, file,
+        h('p', { class: 'muted small' }, t('iconUploadHint'))));
+    overlay.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        close(null);
+      }
+    });
+    overlay.addEventListener('paste', (e) => {
+      const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith('image/'));
+      if (item) {
+        e.preventDefault();
+        e.stopPropagation();
+        fromFile(item.getAsFile());
+      }
+    });
+    paint('');
+    document.body.append(overlay);
+    search.focus();
+  });
 }
 
 /** Theme: 'system' | 'light' | 'dark'. Cached in localStorage so pages paint in the right theme at once. */

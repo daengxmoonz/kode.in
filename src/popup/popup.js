@@ -5,12 +5,12 @@ import { getSettings, updateSettings } from '../lib/settings.js';
 import { generate, codeAt, prettyCode, clearKeyCache } from '../lib/otp.js';
 import { normalizeEntry, entriesFromText, mergeEntries } from '../lib/otpauth.js';
 import { isValidBase32 } from '../lib/base32.js';
-import { domainStatus, registrableDomain } from '../lib/domains.js';
+import { domainStatus, registrableDomain, serviceByIcon } from '../lib/domains.js';
 import { passwordScore } from '../lib/crypto.js';
 import { decodeBlob, loadJsQR } from '../lib/qr.js';
 import { fillOtpInPage } from '../lib/fill.js';
 import { unlockWithHello } from '../lib/hello.js';
-import { toast, confirmDialog, passwordField, avatar, applyTheme } from '../lib/ui.js';
+import { toast, confirmDialog, passwordField, avatar, applyTheme, pickIcon } from '../lib/ui.js';
 import { settingsUI, openFullSettings } from '../lib/settings-ui.js';
 
 const params = new URLSearchParams(location.search);
@@ -712,6 +712,22 @@ function renderForm(entry) {
   const group = h('input', { class: 'input', value: v.group, placeholder: t('groupPh'), list: 'groups', maxlength: 40 });
   const groupList = h('datalist', { id: 'groups' }, groups().map((g) => h('option', { value: g })));
 
+  // Icon: automatic from the service name unless the user picks a logo or uploads a picture.
+  let iconChoice = v.icon || '';
+  const iconBtn = h('button', { type: 'button', class: 'icon-pick', title: t('iconChange'), 'aria-label': t('iconChange') });
+  const paintIcon = () => iconBtn.replaceChildren(avatar({ issuer: issuer.value, account: account.value, icon: iconChoice }), h('span', { class: 'icon-pick-badge' }, icon('edit', 10)));
+  iconBtn.addEventListener('click', async () => {
+    const picked = await pickIcon({ issuer: issuer.value, account: account.value });
+    if (picked === null) return;
+    iconChoice = picked;
+    const svc = picked.startsWith('brand:') ? serviceByIcon(picked.slice(6)) : null;
+    if (svc && !issuer.value) issuer.value = svc.name;
+    if (svc && !domain.value && svc.domains.length) domain.value = svc.domains.join(', ');
+    paintIcon();
+  });
+  issuer.addEventListener('input', paintIcon);
+  paintIcon();
+
   const type = h('select', { class: 'input' },
     h('option', { value: 'totp', selected: v.type === 'totp' }, t('typeTotp')),
     h('option', { value: 'hotp', selected: v.type === 'hotp' }, t('typeHotp')),
@@ -760,7 +776,7 @@ function renderForm(entry) {
     err.textContent = '';
     const data = {
       issuer: issuer.value, account: account.value, domain: domain.value, group: group.value,
-      type: type.value, algorithm: algorithm.value, digits: digits.value, period: period.value, counter: counter.value,
+      type: type.value, algorithm: algorithm.value, digits: digits.value, period: period.value, counter: counter.value, icon: iconChoice,
     };
     if (!data.issuer && !data.account) return (err.textContent = t('needName'));
     try {
@@ -830,7 +846,9 @@ function renderForm(entry) {
       quick,
       h('form', { class: 'stack', onSubmit: save },
         presets,
-        h('div', { class: 'grid2' }, field(t('issuer'), issuer), field(t('account'), account)),
+        h('div', { class: 'service-row' },
+          h('div', { class: 'field' }, h('span', { class: 'label' }, t('iconLabel')), iconBtn),
+          field(t('issuer'), issuer), field(t('account'), account)),
         !isEdit && field(t('secret'), secret, t('secretHint')),
         isEdit && field(t('domain'), domain, t('domainHint')),
         isEdit && field(t('group'), group), groupList,

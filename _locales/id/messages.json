@@ -278,6 +278,27 @@
   "group": {
     "message": "Folder"
   },
+  "iconLabel": {
+    "message": "Ikon"
+  },
+  "iconChange": {
+    "message": "Ganti ikon"
+  },
+  "iconPickTitle": {
+    "message": "Pilih ikon"
+  },
+  "iconSearchPh": {
+    "message": "Cari logo…"
+  },
+  "iconAuto": {
+    "message": "Otomatis (dari nama layanan)"
+  },
+  "iconUpload": {
+    "message": "Unggah gambar"
+  },
+  "iconUploadHint": {
+    "message": "Kotak pertama: otomatis. Kedua: unggah gambar, atau tempel dengan Ctrl+V. Gambar dipotong persegi dan disimpan terenkripsi."
+  },
   "groupPh": {
     "message": "mis. Kantor"
   },
