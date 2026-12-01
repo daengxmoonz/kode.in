@@ -1,6 +1,7 @@
-body { width: 360px; min-height: 460px; max-height: 600px; overflow: hidden; }
-body.is-window { width: auto; min-height: 100vh; max-height: none; }
-#app { display: flex; flex-direction: column; height: 600px; max-height: 600px; }
+/* The popup sizes itself to the content, up to Chrome's 600px limit; only the list scrolls. */
+body { width: 360px; overflow: hidden; }
+body.is-window { width: auto; }
+#app { display: flex; flex-direction: column; max-height: 600px; }
 body.is-window #app { height: 100vh; max-height: none; }
 
 /* ---------- top bar ---------- */
@@ -38,7 +39,7 @@ body.is-window #app { height: 100vh; max-height: none; }
 .banner .icon-btn { width: 24px; height: 24px; }
 
 /* ---------- list ---------- */
-.list { list-style: none; margin: 0; padding: 2px 12px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.list { list-style: none; margin: 0; padding: 2px 12px 14px; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .section { display: flex; align-items: center; gap: 5px; padding: 6px 4px 0; font-size: 11px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .07em; }
 
 .card {
@@ -78,16 +79,23 @@ body.is-window #app { height: 100vh; max-height: none; }
 @keyframes ring-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 62.83; } }
 .hotp-btn { width: 30px; height: 30px; }
 
-.code-row { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; min-width: 0; padding-left: 45px; }
+.code-row { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; min-width: 0; padding-left: 45px; position: relative; }
 .code {
-  font: 600 25px/1.15 var(--mono); letter-spacing: .03em; color: var(--text);
+  flex: none; white-space: nowrap;
+  font: 600 25px/1.15 var(--mono); letter-spacing: .02em; color: var(--text);
   font-variant-numeric: tabular-nums; transition: color .2s;
 }
 .code.steam { letter-spacing: .12em; }
 .card.expiring .code { color: color-mix(in srgb, var(--text) 70%, var(--danger)); }
-.next { font: 500 12px var(--mono); color: var(--faint); white-space: nowrap; }
+.next { font: 500 11.5px var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: clip; min-width: 0; }
 
-.actions { margin-left: auto; display: flex; gap: 0; opacity: 0; transform: translateX(4px); transition: opacity .15s, transform .15s; align-self: center; }
+/* Actions float over the right end of the code row, so they never push the code onto two lines. */
+.actions {
+  position: absolute; right: -4px; bottom: -3px; display: flex; gap: 0; padding-left: 14px;
+  background: linear-gradient(to right, transparent, var(--surface-2) 14px);
+  opacity: 0; transform: translateX(4px); transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.card:hover .actions, .card:focus-within .actions, .card:focus-visible .actions { pointer-events: auto; }
 .actions .icon-btn { width: 28px; height: 28px; }
 .card:hover .actions, .card:focus-within .actions, .card:focus-visible .actions { opacity: 1; transform: none; }
 
@@ -117,7 +125,7 @@ body.is-window #app { height: 100vh; max-height: none; }
 body.dragging-file .dropzone { display: grid; }
 
 /* ---------- auth screens ---------- */
-.auth { padding: 34px 26px 26px; display: grid; gap: 18px; overflow-y: auto; margin-block: auto; }
+.auth { padding: 28px 26px 22px; display: grid; gap: 16px; overflow-y: auto; }
 .auth-head { display: grid; justify-items: center; text-align: center; gap: 8px; margin-bottom: 4px; }
 .auth-head .logo-mark { margin-bottom: 6px; filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--accent) 45%, transparent)); }
 .auth-head h1 { font-size: 18px; letter-spacing: -.01em; }
@@ -138,18 +146,21 @@ body.dragging-file .dropzone { display: grid; }
 .meter-text { font-size: 11px; min-width: 64px; text-align: right; }
 
 /* ---------- form page ---------- */
-.form-page { overflow-y: auto; padding: 4px 14px 18px; display: grid; gap: 14px; }
-.add-drop { display: grid; gap: 10px; }
+.form-page { overflow-y: auto; min-height: 0; flex: 1 1 auto; padding: 2px 14px 16px; display: grid; gap: 12px; align-content: start; }
+.form-page .stack { gap: 10px; }
+.add-drop { display: grid; gap: 12px; }
 .drop-target-box {
-  display: grid; justify-items: center; gap: 3px; padding: 16px 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer; text-align: left;
   border: 1.5px dashed var(--border-strong); border-radius: var(--radius); background: transparent; color: var(--text);
   transition: border-color .15s, background .15s;
 }
 .drop-target-box:hover { border-color: var(--accent); background: var(--accent-soft); }
-.drop-target-box svg { color: var(--accent); margin-bottom: 4px; }
-.drop-target-box .muted { font-size: 11.5px; }
-.add-drop textarea { flex: 1; }
-.add-drop .btn { height: auto; }
+.drop-icon { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.drop-text { display: grid; gap: 1px; }
+.drop-text strong { font-size: 13px; }
+.drop-text .muted { font-size: 11.5px; }
+.adv-body { padding-bottom: 12px; }
+.advanced .grid2 { padding-bottom: 0; }
 
 .segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 11px; background: var(--surface-2); }
 .segmented button { height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }

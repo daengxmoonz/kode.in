@@ -261,7 +261,13 @@
     "message": "Kunci rahasia"
   },
   "secretHint": {
-    "message": "Kode teks di bawah QR (“tidak bisa scan?”)"
+    "message": "Kode teks di bawah QR (“tidak bisa scan?”), atau link otpauth:// utuh"
+  },
+  "secretPh": {
+    "message": "JBSW Y3DP … atau otpauth://"
+  },
+  "accountPh": {
+    "message": "kamu@email.com"
   },
   "domain": {
     "message": "Situs web"

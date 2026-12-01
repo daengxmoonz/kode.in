@@ -692,8 +692,8 @@ function renderForm(entry) {
 
   const field = (label, input, hint) => h('label', { class: 'field' }, h('span', { class: 'label' }, label), input, hint && h('span', { class: 'hint' }, hint));
   const issuer = h('input', { class: 'input', value: v.issuer, placeholder: 'Google', maxlength: 80 });
-  const account = h('input', { class: 'input', value: v.account, placeholder: 'nama@email.com', maxlength: 120 });
-  const secret = h('input', { class: 'input mono', placeholder: 'JBSW Y3DP EHPK 3PXP', spellcheck: 'false', autocomplete: 'off' });
+  const account = h('input', { class: 'input', value: v.account, placeholder: t('accountPh'), maxlength: 120 });
+  const secret = h('input', { class: 'input mono', placeholder: t('secretPh'), spellcheck: 'false', autocomplete: 'off' });
   const domain = h('input', { class: 'input', value: v.domain, placeholder: 'google.com', spellcheck: 'false' });
   const group = h('input', { class: 'input', value: v.group, placeholder: t('groupPh'), list: 'groups', maxlength: 40 });
   const groupList = h('datalist', { id: 'groups' }, groups().map((g) => h('option', { value: g })));
@@ -717,9 +717,13 @@ function renderForm(entry) {
   };
   type.addEventListener('change', syncAdvanced);
 
+  // Adding: website + folder are auto-filled, so they live under "Advanced" to keep the form short.
   const advanced = h('details', { class: 'advanced', open: isEdit && (v.type !== 'totp' || v.algorithm !== 'SHA1' || v.digits !== 6 || v.period !== 30) },
     h('summary', {}, t('advanced')),
-    h('div', { class: 'grid2' }, field(t('type'), type), field(t('algorithm'), algorithm), field(t('digits'), digits), periodField, counterField));
+    h('div', { class: 'stack adv-body' },
+      !isEdit && field(t('domain'), domain, t('domainHint')),
+      !isEdit && field(t('group'), group),
+      h('div', { class: 'grid2' }, field(t('type'), type), field(t('algorithm'), algorithm), field(t('digits'), digits), periodField, counterField)));
   syncAdvanced();
 
   const presets = !isEdit && h('div', { class: 'segmented', role: 'radiogroup' },
@@ -755,6 +759,8 @@ function renderForm(entry) {
         renderList();
         toast(t('saved'), { kind: 'ok' });
       } else {
+        // The secret box also takes a whole otpauth:// link.
+        if (/^otpauth(-migration)?:/i.test(secret.value.trim())) return importText(secret.value);
         if (!isValidBase32(secret.value)) return (err.textContent = t('err_invalid_secret'));
         const res = await addEntries([normalizeEntry({ ...data, secret: secret.value })]);
         if (res.added.length) renderList();
@@ -792,14 +798,13 @@ function renderForm(entry) {
     });
   } }, icon('trash', 16), t('delete'));
 
-  // Quick import area (add mode only): paste / drop an image, or paste an otpauth link.
-  const linkArea = !isEdit && h('textarea', { class: 'input mono', rows: 2, placeholder: 'otpauth://totp/…', spellcheck: 'false' });
+  // Quick import (add mode only): paste / drop / pick a QR image.
   const fileInput = !isEdit && h('input', { type: 'file', accept: 'image/*', hidden: true, onChange: (e) => e.target.files[0] && importImage(e.target.files[0]) });
   const quick = !isEdit && h('section', { class: 'add-drop' },
     h('button', { type: 'button', class: 'drop-target-box', onClick: () => fileInput.click() },
-      icon('image', 22), h('strong', {}, t('dropTitle')), h('span', { class: 'muted' }, t('dropSub'))),
+      h('span', { class: 'drop-icon' }, icon('image', 18)),
+      h('span', { class: 'drop-text' }, h('strong', {}, t('dropTitle')), h('span', { class: 'muted' }, t('dropSub')))),
     fileInput,
-    h('div', { class: 'row tight' }, linkArea, h('button', { type: 'button', class: 'btn ghost', onClick: () => linkArea.value.trim() && importText(linkArea.value) }, t('import'))),
     h('div', { class: 'or' }, h('span', {}, t('orManual'))));
 
   screen(
@@ -811,11 +816,10 @@ function renderForm(entry) {
       quick,
       h('form', { class: 'stack', onSubmit: save },
         presets,
-        field(t('issuer'), issuer),
-        field(t('account'), account),
+        h('div', { class: 'grid2' }, field(t('issuer'), issuer), field(t('account'), account)),
         !isEdit && field(t('secret'), secret, t('secretHint')),
-        field(t('domain'), domain, t('domainHint')),
-        field(t('group'), group), groupList,
+        isEdit && field(t('domain'), domain, t('domainHint')),
+        isEdit && field(t('group'), group), groupList,
         advanced,
         err,
         h('div', { class: 'row between' }, remove || h('span'), h('button', { type: 'submit', class: 'btn primary' }, isEdit ? t('save') : t('add'))))));

@@ -261,7 +261,13 @@
     "message": "Secret key"
   },
   "secretHint": {
-    "message": "The text code shown under the QR (\"can't scan?\")"
+    "message": "The text code under the QR (\"can't scan?\"), or a whole otpauth:// link"
+  },
+  "secretPh": {
+    "message": "JBSW Y3DP … or otpauth://"
+  },
+  "accountPh": {
+    "message": "you@email.com"
   },
   "domain": {
     "message": "Website"
