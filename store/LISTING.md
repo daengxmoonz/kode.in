@@ -5,7 +5,7 @@ The images in this folder are rendered by `node scripts/store-shots.mjs`.
 
 ## Package
 
-- Upload: `dist/kode.in-<version>.zip` (made by `npm run zip`)
+- Upload: `dist/kode.in-<version>.zip` (made by `npm run zip`, or the `kode.in.zip` from the latest GitHub release)
 
 ## Store listing tab
 

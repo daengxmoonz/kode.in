@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Install-guide-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install guide" /></a>
   &nbsp;
-  <a href="https://github.com/daengxmoonz/kode.in/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-zip-27272a?style=for-the-badge&logo=github&logoColor=white" alt="Download zip" /></a>
+  <a href="https://github.com/daengxmoonz/kode.in/releases/latest/download/kode.in.zip"><img src="https://img.shields.io/badge/Download-kode.in.zip-27272a?style=for-the-badge&logo=github&logoColor=white" alt="Download zip" /></a>
   &nbsp;
   <a href="https://github.com/daengxmoonz/kode.in/issues/new"><img src="https://img.shields.io/badge/Report-a%20bug-27272a?style=for-the-badge&logo=github&logoColor=white" alt="Report a bug" /></a>
 </p>
@@ -71,9 +71,9 @@
 
 ## Install
 
-kode.in isn't on the Chrome Web Store yet. There's no build step, so the source is the extension:
+kode.in isn't on the Chrome Web Store yet. Install the latest build from GitHub:
 
-1. Download **[kode.in-main.zip](https://github.com/daengxmoonz/kode.in/archive/refs/heads/main.zip)** and unzip it (or `git clone` this repo).
+1. Download **[kode.in.zip](https://github.com/daengxmoonz/kode.in/releases/latest/download/kode.in.zip)** from the [latest release](https://github.com/daengxmoonz/kode.in/releases/latest) and unzip it. (There's no build step, so a `git clone` of this repo works too.)
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and pick the unzipped folder (the one with `manifest.json`).
 4. Pin the blue ring icon and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>. Choose a master password and you're set.
