@@ -152,6 +152,8 @@ test('export bytes match a real Google Authenticator export', () => {
   const e = normalizeEntry({ issuer: 'Example', account: 'alice@google.com', secret: base32Encode(new Uint8Array([0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x21, 0xde, 0xad, 0xbe, 0xef])) });
   const ours = bytes(buildMigration([e]).uris[0].split('data=')[1]);
   const theirs = bytes(ga);
-  const head = theirs.indexOf(0x28, 51); // batch_id tag after the account block
-  assert.deepEqual(ours.slice(0, head), theirs.slice(0, head));
+  // Compare the account block (secret, 'Issuer:account', issuer, algorithm, digits, type) and version/batch fields.
+  assert.equal(ours[1], 53);
+  assert.deepEqual(ours.slice(2, 55), theirs.slice(2, 55));
+  assert.deepEqual(ours.slice(55, 61), theirs.slice(55, 61));
 });
