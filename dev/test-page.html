@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kode.in – halaman uji</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f4f7; color: #16161d; }
+    main { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 0 0 4px; }
+    p { margin: 0; color: #555; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 22px 0 34px; }
+    .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: grid; gap: 10px; }
+    .card canvas { width: 180px; height: 180px; image-rendering: pixelated; }
+    .tiny canvas { width: 104px; height: 104px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tabs button { height: 34px; padding: 0 14px; background: #fff; color: #16161d; border: 1px solid #ddd; }
+    .tabs button.on { background: #6a58f0; border-color: #6a58f0; color: #fff; }
+    .card[hidden] { display: none; }
+    .now { font: 600 14px ui-monospace, Consolas, monospace; color: #6a58f0; }
+    .step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #6a58f0; color: #fff; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    form { display: grid; gap: 10px; }
+    input { height: 40px; border: 1px solid #ccc; border-radius: 10px; padding: 0 12px; font: 18px ui-monospace, Consolas, monospace; }
+    .boxes { display: flex; gap: 6px; }
+    .boxes input { width: 42px; text-align: center; padding: 0; }
+    button { height: 40px; border: 0; border-radius: 10px; background: #16161d; color: #fff; font-weight: 600; cursor: pointer; }
+    .result { font-weight: 600; min-height: 20px; }
+    .ok { color: #12a46a; } .bad { color: #e5384b; }
+    .noise { display: flex; flex-wrap: wrap; gap: 6px; }
+    .noise span { height: 10px; background: #ddd; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>kode.in – halaman uji</h1>
+    <p>Semua akun di sini palsu, hanya untuk mencoba. Kode yang benar ditampilkan di bawah tiap QR supaya bisa dibandingkan.</p>
+
+    <div class="grid" id="qrs"></div>
+
+    <h2><span class="step">4</span>Uji isi otomatis</h2>
+    <p>Buka kode.in, arahkan ke akun, lalu klik ikon "Isi" (atau Shift+Enter). Kode akan diisi ke kolom di bawah.</p>
+    <div class="grid">
+      <div class="card">
+        <strong>Satu kolom</strong>
+        <form id="single">
+          <input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Kode 6 digit">
+          <button>Verifikasi</button>
+          <div class="result"></div>
+        </form>
+      </div>
+      <div class="card">
+        <strong>Kotak per digit</strong>
+        <form id="split">
+          <div class="boxes"></div>
+          <button>Verifikasi</button>
+          <div class="result"></div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="test-page.js"></script>
+</body>
+</html>

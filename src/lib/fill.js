@@ -26,22 +26,23 @@ export function fillOtpInPage(code) {
   };
 
   const inputs = collect(document, []).filter(usable);
-
-  // Split boxes: one input per digit.
-  const singles = inputs.filter((el) => el.maxLength === 1);
-  if (code.length >= 4 && singles.length >= code.length) {
-    const boxes = singles.slice(0, code.length);
-    boxes.forEach((el, i) => {
+  const boxes = inputs.filter((el) => el.maxLength === 1);
+  const fillBoxes = () => {
+    const group = boxes.slice(0, code.length);
+    group.forEach((el, i) => {
       setValue(el, code[i]);
       el.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, key: code[i] }));
     });
-    boxes[boxes.length - 1].focus();
+    group[group.length - 1].focus();
     return 'split';
-  }
+  };
+  const hasBoxes = code.length >= 4 && boxes.length >= code.length;
+  if (hasBoxes && boxes.includes(document.activeElement)) return fillBoxes();
 
   let best = null;
   let bestScore = 0;
   for (const el of inputs) {
+    if (el.maxLength === 1) continue;
     let score = 0;
     const label = el.labels && el.labels[0] ? el.labels[0].textContent : '';
     const text = [el.name, el.id, el.placeholder, el.getAttribute('aria-label'), el.className, label].join(' ');
@@ -58,6 +59,12 @@ export function fillOtpInPage(code) {
       bestScore = score;
     }
   }
+  // Priority: an explicit one-time-code / focused field, then per-digit boxes, then a likely-looking field.
+  if (best && bestScore >= 10) {
+    setValue(best, code);
+    return 'single';
+  }
+  if (hasBoxes) return fillBoxes();
   if (!best || bestScore < 4) return 'none';
   setValue(best, code);
   return 'single';

@@ -27,6 +27,8 @@ node scripts/locales.mjs    # regenerate _locales from scripts/locales.mjs
 npm run zip                 # dist/kode.in-<version>.zip for the Web Store
 ```
 
+`npm run serve` then open http://localhost:5178/dev/test-page.html for a test page with fake accounts as QR codes (one per step) and OTP forms that check the filled code.
+
 `dev/popup.html` and `dev/options.html` render the UI in a normal tab with a fake `chrome` API, which is handy for design work. They are not part of the package.
 
 ## Third-party code
