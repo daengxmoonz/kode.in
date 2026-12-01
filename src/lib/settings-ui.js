@@ -150,7 +150,23 @@ export function settingsUI(opts) {
           await opts.refresh('trash');
         } }, icon('trash', 15))))))
       : h('p', { class: 'muted small' }, t('trashEmpty'));
-    return panel('trash', 'trash', t('navTrash'), t('trashHint'), list);
+    const n = data.trash.length;
+    const bulk = n > 1 && h('div', { class: 'row trash-bulk' },
+      h('button', { class: 'btn ghost small', type: 'button', onClick: async () => {
+        await vault.updateData((d) => {
+          d.entries.push(...d.trash.map((x) => x.entry));
+          d.trash = [];
+        });
+        toast(t('restoredN', n), { kind: 'ok' });
+        await opts.refresh('trash');
+      } }, icon('restore', 15), t('restoreAll')),
+      h('button', { class: 'btn danger-ghost small', type: 'button', onClick: async () => {
+        const ok = await confirmDialog({ title: t('emptyTrash'), body: t('emptyTrashBody', n), confirm: t('emptyTrash'), danger: true });
+        if (!ok) return;
+        await vault.updateData((d) => { d.trash = []; });
+        await opts.refresh('trash');
+      } }, icon('trash', 15), t('emptyTrash')));
+    return panel('trash', 'trash', t('navTrash'), t('trashHint'), bulk, list);
   }
 
   function danger() {

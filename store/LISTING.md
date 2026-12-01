@@ -29,7 +29,7 @@ WHAT YOU GET
 • Logos for 268 services, bundled in the extension (no favicons fetched). Pick another logo or upload your own picture.
 • Every code type: TOTP (SHA-1, SHA-256, SHA-512, 6–8 digits, any period), HOTP, Steam Guard and Battle.net.
 • Import from Google Authenticator (export QR), Aegis, 2FAS and otpauth:// links. Export an encrypted backup file or a QR per account.
-• Pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian.
+• Select several accounts to delete at once, pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian.
 
 SECURE BY DESIGN
 • Encrypted with AES-256-GCM. The key comes from your master password (PBKDF2-SHA256, 600,000 iterations).

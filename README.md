@@ -59,7 +59,7 @@
 | **Logos for 268 services** | Full-colour logos for 347 recognised services, bundled locally. No favicon is ever fetched. Pick another logo or upload your own picture. |
 | **Every code type** | TOTP (SHA-1, SHA-256, SHA-512; 6–8 digits; any period), HOTP, Steam Guard and Battle.net. |
 | **Import & export** | Imports Google Authenticator export QRs, Aegis (plain JSON), 2FAS and `otpauth://` links. Exports an encrypted backup file or a QR per account. |
-| **Small touches** | Pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian. |
+| **Small touches** | Select several accounts to delete at once (long press or right click a card), pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian. |
 
 ### Keyboard shortcuts
 
@@ -68,6 +68,7 @@
 | Anywhere | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> open kode.in |
 | Popup | Just type to search · <kbd>Enter</kbd> copy the first code · <kbd>Shift</kbd>+<kbd>Enter</kbd> fill it into the page |
 | Account list | <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> copy · <kbd>Shift</kbd>+<kbd>Enter</kbd> fill · <kbd>E</kbd> edit · <kbd>P</kbd> pin · <kbd>/</kbd> search · <kbd>Esc</kbd> close |
+| Select mode | <kbd>Space</kbd> or <kbd>Enter</kbd> select · <kbd>Esc</kbd> leave select mode |
 
 ## Install
 

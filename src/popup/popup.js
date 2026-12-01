@@ -28,6 +28,7 @@ const state = {
   group: '',
   cards: [], // [{ entry, el, counter }]
   timer: 0,
+  selected: null, // Set of entry ids while in select mode, else null
 };
 
 document.documentElement.lang = chrome.i18n?.getUILanguage?.().startsWith('id') ? 'id' : 'en';
@@ -47,6 +48,7 @@ async function openList() {
   await vault.touch();
   state.entries = await vault.loadEntries();
   state.tab = await activeTab();
+  state.selected = null;
   renderList();
 }
 
@@ -252,7 +254,8 @@ function renderList() {
       if (e.key === 'Enter') {
         e.preventDefault();
         const first = state.cards[0];
-        if (first) (e.shiftKey ? fill : copy)(first.entry);
+        if (first && state.selected) toggleSelected(first.entry.id);
+        else if (first) (e.shiftKey ? fill : copy)(first.entry);
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         state.cards[0]?.el.focus();
@@ -265,11 +268,12 @@ function renderList() {
     },
   });
 
-  const header = h('header', { class: 'topbar' },
+  const header = state.selected ? selectHeader() : h('header', { class: 'topbar' },
     h('div', { class: 'brand' }, logo(22), h('span', {}, 'kode.in')),
     h('div', { class: 'top-actions' },
       !IS_WINDOW && iconButton('scan', t('scanTitle'), scan, { class: 'accent' }),
       iconButton('plus', t('addTitle'), () => renderForm(null)),
+      state.entries.length > 0 && iconButton('select', t('selectTitle'), () => enterSelect()),
       iconButton('settings', t('settingsTitle'), () => renderSettingsMenu()),
       iconButton('lock', t('lockNow'), async () => {
         await vault.lock();
@@ -290,7 +294,9 @@ function renderList() {
       },
     }, name || t('all'))));
 
-  screen(header, searchBar, chips, backupBanner(), h('ul', { class: 'list', id: 'list' }), dropZone());
+  const foot = state.selected && h('footer', { class: 'select-foot' },
+    h('button', { type: 'button', class: 'btn danger block', id: 'sel-del', onClick: deleteSelected }, icon('trash', 16), h('span', {}, t('delete'))));
+  screen(header, searchBar, chips, !state.selected && backupBanner(), h('ul', { class: `list ${state.selected ? 'selecting' : ''}`, id: 'list' }), foot, dropZone());
   renderCards();
   search.focus();
 }
@@ -337,6 +343,11 @@ function renderCards() {
     if (rest.length) list.append(h('li', { class: 'section' }, t('allAccounts')));
   }
   rest.forEach((e) => list.append(card(e, false)));
+  if (state.selected) {
+    const ids = new Set(state.entries.map((e) => e.id));
+    for (const id of state.selected) if (!ids.has(id)) state.selected.delete(id);
+    syncSelect();
+  }
   if (state.highlight) {
     const c = state.cards.find((x) => x.entry.id === state.highlight);
     state.highlight = null;
@@ -374,15 +385,37 @@ function card(entry, isHere) {
     iconButton('pin', entry.pinned ? t('unpin') : t('pin'), (ev) => { ev.stopPropagation(); togglePin(entry); }, { size: 16, class: entry.pinned ? 'on' : '' }),
     iconButton('edit', t('edit'), (ev) => { ev.stopPropagation(); renderForm(entry); }, { size: 16 }));
 
+  const selecting = !!state.selected;
+  let pressTimer = 0;
   const el = h('li', {
     class: `card ${isHere ? 'here' : ''}`, tabIndex: 0, dataset: { id: entry.id },
-    draggable: !state.query && !isHere,
-    'aria-label': `${entry.issuer || entry.account}. ${t('clickToCopy')}`,
-    onClick: () => copy(entry),
+    draggable: !state.query && !isHere && !selecting,
+    role: selecting ? 'checkbox' : null,
+    'aria-label': selecting ? entry.issuer || entry.account : `${entry.issuer || entry.account}. ${t('clickToCopy')}`,
+    onClick: () => {
+      if (state.selected) toggleSelected(entry.id);
+      else copy(entry);
+    },
     onKeydown: (e) => cardKey(e, entry, el),
+    // Long press (or right click) a card to start selecting several accounts.
+    onPointerdown: (e) => {
+      if (state.selected || e.button !== 0) return;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        swallowNextClick();
+        enterSelect(entry.id);
+      }, 550);
+    },
+    onPointerup: () => clearTimeout(pressTimer),
+    onPointerleave: () => clearTimeout(pressTimer),
+    onContextmenu: (e) => {
+      if (state.selected) return;
+      e.preventDefault();
+      enterSelect(entry.id);
+    },
   },
   // Layout: small, quiet label line on top; the code is the hero.
-  avatar(entry),
+  selecting ? h('span', { class: 'check', 'aria-hidden': 'true' }, h('span', {}, icon('check', 14))) : avatar(entry),
   h('div', { class: 'meta' },
     h('span', { class: 'issuer' }, entry.issuer || entry.account || t('noName')),
     entry.pinned && h('span', { class: 'pin-dot', title: t('pinned') }),
@@ -393,6 +426,7 @@ function card(entry, isHere) {
   actions); // floats over the label line on hover, never over the code
 
   el.addEventListener('dragstart', (e) => {
+    clearTimeout(pressTimer);
     e.dataTransfer.setData('text/kodein-id', entry.id);
     e.dataTransfer.effectAllowed = 'move';
     el.classList.add('dragging');
@@ -421,7 +455,12 @@ function card(entry, isHere) {
 
 function cardKey(e, entry, el) {
   const idx = state.cards.findIndex((c) => c.el === el);
-  if (e.key === 'Enter') {
+  if (state.selected && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    toggleSelected(entry.id);
+  } else if (state.selected && /^[ep]$/i.test(e.key)) {
+    // no edit or pin while selecting
+  } else if (e.key === 'Enter') {
     e.preventDefault();
     (e.shiftKey ? fill : copy)(entry);
   } else if (e.key === 'ArrowDown') {
@@ -438,6 +477,108 @@ function cardKey(e, entry, el) {
     e.preventDefault();
     togglePin(entry);
   }
+}
+
+// ---------------------------------------------------------------- select mode
+
+function selectHeader() {
+  return h('header', { class: 'topbar' },
+    iconButton('x', t('cancel'), exitSelect),
+    h('h1', { class: 'title', id: 'sel-count', 'aria-live': 'polite' }, t('selectTitle')),
+    h('span', { class: 'spacer' }),
+    h('button', { type: 'button', class: 'btn ghost small', id: 'sel-all', onClick: toggleAllSelected }, t('selectAll')));
+}
+
+// Releasing a long press would also click the card (and unselect it again); drop that one click.
+function swallowNextClick() {
+  const stop = (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+  };
+  window.addEventListener('click', stop, { capture: true, once: true });
+  window.addEventListener('pointerup', () => setTimeout(() => window.removeEventListener('click', stop, { capture: true })), { capture: true, once: true });
+}
+
+function enterSelect(firstId) {
+  state.selected = new Set(firstId ? [firstId] : []);
+  renderList();
+  if (firstId) state.cards.find((c) => c.entry.id === firstId)?.el.focus();
+}
+
+function exitSelect() {
+  state.selected = null;
+  renderList();
+}
+
+function toggleSelected(id) {
+  if (state.selected.has(id)) state.selected.delete(id);
+  else state.selected.add(id);
+  syncSelect();
+}
+
+// Selects every account in view (search and group filter apply), or clears them if all are already selected.
+function toggleAllSelected() {
+  const ids = state.cards.map((c) => c.entry.id);
+  const all = ids.length > 0 && ids.every((id) => state.selected.has(id));
+  ids.forEach((id) => (all ? state.selected.delete(id) : state.selected.add(id)));
+  syncSelect();
+}
+
+function syncSelect() {
+  if (!state.selected) return;
+  const n = state.selected.size;
+  const ids = state.cards.map((c) => c.entry.id);
+  const all = ids.length > 0 && ids.every((id) => state.selected.has(id));
+  const count = document.getElementById('sel-count');
+  if (count) count.textContent = n ? t('selectedN', n) : t('selectTitle');
+  const allBtn = document.getElementById('sel-all');
+  if (allBtn) allBtn.textContent = all ? t('selectNone') : t('selectAll');
+  const del = document.getElementById('sel-del');
+  if (del) {
+    del.disabled = !n;
+    del.lastChild.textContent = n ? t('deleteN', n) : t('delete');
+  }
+  for (const c of state.cards) {
+    const on = state.selected.has(c.entry.id);
+    c.el.classList.toggle('selected', on);
+    c.el.setAttribute('aria-checked', String(on));
+  }
+}
+
+// Moves the selected accounts to the trash in one go; Undo puts them back where they were.
+async function deleteSelected() {
+  const ids = new Set(state.selected);
+  if (!ids.size) return;
+  let moved = [];
+  await vault.updateData((d) => {
+    moved = [];
+    const keep = [];
+    d.entries.forEach((e, index) => (ids.has(e.id) ? moved.push({ entry: e, index }) : keep.push(e)));
+    d.entries = keep;
+    const now = Date.now();
+    d.trash.unshift(...moved.map((m) => ({ entry: m.entry, deletedAt: now })));
+  });
+  state.selected = null;
+  state.entries = await vault.loadEntries();
+  renderList();
+  const only = moved.length === 1 && moved[0].entry;
+  toast(only ? t('deleted', only.issuer || only.account) : t('deletedN', moved.length), {
+    duration: 7000,
+    action: t('undo'),
+    onAction: async () => {
+      await vault.updateData((d) => {
+        const back = new Map();
+        d.trash = d.trash.filter((x) => {
+          if (!ids.has(x.entry.id)) return true;
+          back.set(x.entry.id, x.entry);
+          return false;
+        });
+        for (const m of moved) if (back.has(m.entry.id)) d.entries.splice(Math.min(m.index, d.entries.length), 0, back.get(m.entry.id));
+      });
+      state.entries = await vault.loadEntries();
+      renderList();
+    },
+  });
 }
 
 // Digit groups as separate spans so the gap between them is a small, deliberate one
@@ -922,7 +1063,8 @@ document.addEventListener('keydown', (e) => {
     && !(e.target.classList?.contains('card') && /^[ep]$/i.test(e.key))) {
     search.focus();
   } else if (e.key === 'Escape' && !document.querySelector('.modal-backdrop')) {
-    window.close();
+    if (state.selected && document.getElementById('list')) exitSelect();
+    else window.close();
   }
 });
 

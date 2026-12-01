@@ -195,6 +195,7 @@ kbd {
 .small { font-size: 12.5px; }
 .grow { flex: 1; min-width: 0; }
 .row.wrap { flex-wrap: wrap; }
+.trash-bulk { flex-wrap: wrap; margin-bottom: 8px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .input.compact { width: auto; min-width: 180px; height: 34px; }
 .btn.small { height: 32px; padding: 0 12px; font-size: 13px; }

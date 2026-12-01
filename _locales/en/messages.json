@@ -242,6 +242,24 @@
   "deleted": {
     "message": "$1 moved to trash"
   },
+  "deletedN": {
+    "message": "$1 accounts moved to trash"
+  },
+  "selectTitle": {
+    "message": "Select accounts"
+  },
+  "selectedN": {
+    "message": "$1 selected"
+  },
+  "selectAll": {
+    "message": "Select all"
+  },
+  "selectNone": {
+    "message": "Clear"
+  },
+  "deleteN": {
+    "message": "Delete $1"
+  },
   "dropTitle": {
     "message": "Paste or drop a QR image"
   },
@@ -505,6 +523,18 @@
   },
   "restored": {
     "message": "$1 restored"
+  },
+  "restoreAll": {
+    "message": "Restore all"
+  },
+  "restoredN": {
+    "message": "$1 accounts restored"
+  },
+  "emptyTrash": {
+    "message": "Empty trash"
+  },
+  "emptyTrashBody": {
+    "message": "$1 accounts will be removed for good. If 2FA is still on for any of them, you may lose access to it."
   },
   "deletedAgo": {
     "message": "Deleted $1"

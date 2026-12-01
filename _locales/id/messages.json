@@ -242,6 +242,24 @@
   "deleted": {
     "message": "$1 dipindah ke sampah"
   },
+  "deletedN": {
+    "message": "$1 akun dipindah ke sampah"
+  },
+  "selectTitle": {
+    "message": "Pilih akun"
+  },
+  "selectedN": {
+    "message": "$1 dipilih"
+  },
+  "selectAll": {
+    "message": "Pilih semua"
+  },
+  "selectNone": {
+    "message": "Batalkan pilihan"
+  },
+  "deleteN": {
+    "message": "Hapus $1"
+  },
   "dropTitle": {
     "message": "Tempel atau seret gambar QR"
   },
@@ -505,6 +523,18 @@
   },
   "restored": {
     "message": "$1 dipulihkan"
+  },
+  "restoreAll": {
+    "message": "Pulihkan semua"
+  },
+  "restoredN": {
+    "message": "$1 akun dipulihkan"
+  },
+  "emptyTrash": {
+    "message": "Kosongkan sampah"
+  },
+  "emptyTrashBody": {
+    "message": "$1 akun akan dihapus selamanya. Kalau 2FA salah satunya masih aktif, kamu bisa kehilangan akses."
   },
   "deletedAgo": {
     "message": "Dihapus $1"
