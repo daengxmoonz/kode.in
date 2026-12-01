@@ -268,7 +268,7 @@ async function transferShow(entries, area, onClose) {
     prev.disabled = i === 0;
     next.textContent = i < uris.length - 1 ? t('next') : t('done');
   }
-  const skippedNote = skipped.length ? h('p', { class: 'muted small' }, t('xferSkipped', skipped.map((e) => (e.issuer && e.account ? `${e.issuer} (${e.account})` : e.issuer || e.account)).join(', '))) : null;
+  const skippedNote = skipped.length ? h('p', { class: 'muted small' }, t('xferSkipped', skipped.map((e) => (e.issuer && e.account ? `${e.issuer} (${e.account})` : e.issuer || e.account)).join(', '))) : '';
   if (!uris.length) {
     area.replaceChildren(skippedNote, h('div', {}, h('button', { class: 'btn ghost', type: 'button', onClick: close }, t('cancel'))));
     return;

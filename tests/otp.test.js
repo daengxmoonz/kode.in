@@ -144,3 +144,14 @@ test('Google Authenticator export: build, split and read back', () => {
   assert.ok(infos.every((x) => x.size === uris.length && x.id === infos[0].id));
   assert.equal(migrationInfo('otpauth://totp/A?secret=JBSWY3DPEHPK3PXP'), null);
 });
+
+test('export bytes match a real Google Authenticator export', () => {
+  // Real export of Example:alice@google.com; only the random batch id (last field) differs.
+  const ga = 'CjEKCkhlbGxvId6tvu8SGEV4YW1wbGU6YWxpY2VAZ29vZ2xlLmNvbRoHRXhhbXBsZSABKAEwAhABGAEgACjr4JKK%2Bf%2F%2F%2F%2F8B';
+  const bytes = (b64) => [...atob(decodeURIComponent(b64))].map((c) => c.charCodeAt(0));
+  const e = normalizeEntry({ issuer: 'Example', account: 'alice@google.com', secret: base32Encode(new Uint8Array([0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x21, 0xde, 0xad, 0xbe, 0xef])) });
+  const ours = bytes(buildMigration([e]).uris[0].split('data=')[1]);
+  const theirs = bytes(ga);
+  const head = theirs.indexOf(0x28, 51); // batch_id tag after the account block
+  assert.deepEqual(ours.slice(0, head), theirs.slice(0, head));
+});

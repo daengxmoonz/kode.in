@@ -219,7 +219,8 @@ function encodeParams(e) {
   const enc = new TextEncoder();
   const out = [];
   writeField(out, 1, base32Decode(e.secret));
-  writeField(out, 2, enc.encode(e.account || e.issuer || ''));
+  // Google Authenticator itself writes the name as 'Issuer:account'; match it so every app reads it the same way.
+  writeField(out, 2, enc.encode(e.issuer && e.account ? `${e.issuer}:${e.account}` : e.account || e.issuer || ''));
   if (e.issuer) writeField(out, 3, enc.encode(e.issuer));
   writeField(out, 4, { SHA1: 1, SHA256: 2, SHA512: 3 }[e.algorithm] || 1);
   writeField(out, 5, e.digits === 8 ? 2 : 1);
