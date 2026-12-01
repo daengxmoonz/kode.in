@@ -15,7 +15,7 @@ import { settingsUI, openFullSettings } from '../lib/settings-ui.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
-const RING_R = 7.5;
+const RING_R = 8.5;
 const RING_C = 2 * Math.PI * RING_R; // keep in sync with @keyframes ring-run in popup.css
 const DAY = 86_400_000;
 
