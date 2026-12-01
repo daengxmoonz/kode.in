@@ -9,15 +9,16 @@ body { font-size: 14px; min-height: 100vh; }
 .opt-nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 13.5px; }
 .opt-nav a:hover { background: var(--surface); color: var(--text); }
 .opt-nav a svg { color: var(--faint); }
+.opt-nav a:hover svg { color: var(--accent); }
 .opt-main { display: grid; gap: 18px; min-width: 0; }
 .opt-narrow { max-width: 460px; margin: 40px auto; }
 
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: grid; gap: 4px; scroll-margin-top: 20px; }
 .panel.center { text-align: center; padding: 40px; }
-.panel-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; }
+.panel-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
 .panel-head h2 { font-size: 16px; letter-spacing: -.01em; }
 .panel-head p { font-size: 12.5px; margin-top: 2px; }
-.panel-icon { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.panel-icon { flex: none; display: grid; place-items: center; height: 24px; color: var(--accent); }
 .qr-slot:not(:empty) { padding: 10px 8px 16px 54px; }
 
 @media (max-width: 760px) {

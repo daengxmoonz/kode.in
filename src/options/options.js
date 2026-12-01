@@ -1,7 +1,7 @@
 // Full-page settings. The popup has the same sections (see lib/settings-ui.js); this page adds
 // backup / import (file pickers and downloads behave better in a tab) and Windows Hello setup.
 import { t, errorText } from '../lib/i18n.js';
-import { h, icon, clear, logo, svgEl } from '../lib/dom.js';
+import { h, icon, solidIcon, clear, logo, svgEl } from '../lib/dom.js';
 import { toast, passwordField, avatar, applyTheme } from '../lib/ui.js';
 import * as vault from '../lib/vault.js';
 import { getSettings, updateSettings } from '../lib/settings.js';
@@ -50,7 +50,7 @@ function renderUnlock() {
   const btn = h('button', { class: 'btn primary', type: 'submit' }, t('unlock'));
   shell(h('main', { class: 'opt-narrow' },
     h('section', { class: 'panel' },
-      h('div', { class: 'panel-head' }, h('div', { class: 'panel-icon' }, icon('lock', 18)), h('div', {}, h('h2', {}, t('optLockedTitle')))),
+      h('div', { class: 'panel-head' }, h('div', { class: 'panel-icon' }, solidIcon('lock', 22)), h('div', {}, h('h2', {}, t('optLockedTitle')))),
       h('form', { class: 'stack', onSubmit: async (e) => {
         e.preventDefault();
         btn.disabled = true;
@@ -71,14 +71,14 @@ async function render() {
   await vault.touch();
   const data = await vault.loadData();
   const nav = [
-    ['appearance', 'eye', t('navAppearance')],
+    ['appearance', 'palette', t('navAppearance')],
     ['security', 'shield', t('navSecurity')],
-    ['backup', 'download', t('navBackup')],
+    ['backup', 'backup', t('navBackup')],
     ['trash', 'trash', `${t('navTrash')}${data.trash.length ? ` · ${data.trash.length}` : ''}`],
-    ['about', 'key', t('navAbout')],
+    ['about', 'info', t('navAbout')],
   ];
   shell(h('div', { class: 'opt-layout' },
-    h('nav', { class: 'opt-nav' }, nav.map(([id, ic, label]) => h('a', { href: `#${id}` }, icon(ic, 16), label))),
+    h('nav', { class: 'opt-nav' }, nav.map(([id, ic, label]) => h('a', { href: `#${id}` }, solidIcon(ic, 18), label))),
     h('main', { class: 'opt-main' },
       ui.appearance(),
       await ui.security(),
@@ -126,7 +126,7 @@ function backupSection(data) {
   } });
 
   const last = ui.settings.lastBackupAt;
-  return ui.panel('backup', 'download', t('navBackup'), null,
+  return ui.panel('backup', 'backup', t('navBackup'), null,
     h('div', { class: 'opt-block' }, h('h3', {}, t('exportTitle')), h('p', { class: 'muted small' }, t('exportHint')), exportForm, expErr,
       last ? h('p', { class: 'muted small' }, `${t('backupNow')}: ${new Date(last).toLocaleString(lang)}`) : null),
     h('div', { class: 'opt-block' }, h('h3', {}, t('importTitle')), h('p', { class: 'muted small' }, t('importHint')),

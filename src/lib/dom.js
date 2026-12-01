@@ -1,5 +1,5 @@
 // Tiny DOM helpers. User data only ever goes through text nodes / attributes, never innerHTML.
-import { ICONS } from './icons.js';
+import { ICONS, SOLID } from './icons.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const PROPS = new Set(['value', 'checked', 'disabled', 'selected', 'readOnly', 'hidden', 'autofocus', 'draggable', 'tabIndex']);
@@ -39,6 +39,13 @@ export function icon(name, size = 18) {
   svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = ICONS[name] || '';
+  return svg;
+}
+
+// Solid icon from SOLID (filled, no stroke).
+export function solidIcon(name, size = 20) {
+  const svg = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'currentColor', 'aria-hidden': 'true', class: 'solid' });
+  svg.append(svgEl('path', { d: SOLID[name] || '', 'fill-rule': 'evenodd' }));
   return svg;
 }
 

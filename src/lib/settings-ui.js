@@ -1,6 +1,6 @@
 // Settings sections shared by the popup (compact, one section per screen) and the full options page.
 import { t, errorText } from './i18n.js';
-import { h, icon } from './dom.js';
+import { h, icon, solidIcon } from './dom.js';
 import { toast, confirmDialog, passwordField, avatar, applyTheme } from './ui.js';
 import * as vault from './vault.js';
 import { updateSettings } from './settings.js';
@@ -49,7 +49,7 @@ export function settingsUI(opts) {
   const panel = (id, ic, title, hint, ...body) => (popup
     ? h('section', { class: 'pane', id }, hint && h('p', { class: 'muted small pane-hint' }, hint), ...body)
     : h('section', { class: 'panel', id },
-      h('div', { class: 'panel-head' }, h('div', { class: 'panel-icon' }, icon(ic, 18)), h('div', {}, h('h2', {}, title), hint && h('p', { class: 'muted' }, hint))),
+      h('div', { class: 'panel-head' }, h('div', { class: 'panel-icon' }, solidIcon(ic, 22)), h('div', {}, h('h2', {}, title), hint && h('p', { class: 'muted' }, hint))),
       ...body));
 
   function appearance() {
@@ -66,7 +66,7 @@ export function settingsUI(opts) {
           await save({ theme: value });
         },
       }, label)));
-    return panel('appearance', 'eye', t('navAppearance'), null,
+    return panel('appearance', 'palette', t('navAppearance'), null,
       settingRow(t('theme'), t('themeHint'), seg),
       settingRow(t('blurLabels'), t('blurLabelsHint'), toggle(s.blurLabels, (v) => save({ blurLabels: v }))),
       settingRow(t('showNext'), t('showNextHint'), toggle(s.showNext, (v) => save({ showNext: v }))));
@@ -171,7 +171,7 @@ export function settingsUI(opts) {
       const c = cmds.find((x) => x.name === '_execute_action');
       if (c?.shortcut) shortcut.textContent = c.shortcut;
     });
-    return panel('about', 'key', t('navAbout'), null,
+    return panel('about', 'info', t('navAbout'), null,
       h('p', { class: 'about' }, t('aboutBody')),
       h('dl', { class: 'facts' },
         h('dt', {}, t('version')), h('dd', {}, version),

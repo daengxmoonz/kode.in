@@ -1,5 +1,5 @@
 import { t, errorText } from '../lib/i18n.js';
-import { h, icon, iconButton, clear, logo, svgEl } from '../lib/dom.js';
+import { h, icon, solidIcon, iconButton, clear, logo, svgEl } from '../lib/dom.js';
 import * as vault from '../lib/vault.js';
 import { getSettings, updateSettings } from '../lib/settings.js';
 import { generate, codeAt, prettyCode, clearKeyCache } from '../lib/otp.js';
@@ -319,7 +319,7 @@ function renderCards() {
 
   if (!state.entries.length) {
     list.append(h('li', { class: 'empty' },
-      h('div', { class: 'empty-art' }, icon('qr', 30)),
+      h('div', { class: 'empty-art' }, icon('qr', 40)),
       h('h2', {}, t('emptyTitle')),
       h('p', { class: 'muted' }, IS_WINDOW ? t('emptyBodyWindow') : t('emptyBody')),
       h('div', { class: 'row' },
@@ -870,7 +870,7 @@ function subHeader(title, onBack) {
 async function renderSettingsMenu() {
   const data = await vault.loadData();
   const item = (ic, label, onClick, { external = false, badge = 0 } = {}) => h('button', { type: 'button', class: 'menu-item', onClick },
-    h('span', { class: 'menu-icon' }, icon(ic, 18)),
+    h('span', { class: 'menu-icon' }, solidIcon(ic, 20)),
     h('span', { class: 'menu-label' }, label),
     badge ? h('span', { class: 'menu-badge' }, String(badge)) : null,
     icon(external ? 'external' : 'chevron', 15));
@@ -878,13 +878,13 @@ async function renderSettingsMenu() {
     subHeader(t('settingsMenu'), () => renderList()),
     h('main', { class: 'menu-page' },
       h('div', { class: 'menu-group' },
-        item('eye', t('navAppearance'), () => renderSettingsSection('appearance')),
+        item('palette', t('navAppearance'), () => renderSettingsSection('appearance')),
         item('shield', t('navSecurity'), () => renderSettingsSection('security')),
-        item('download', t('navBackup'), () => openFullSettings('backup'), { external: true }),
+        item('backup', t('navBackup'), () => openFullSettings('backup'), { external: true }),
         item('trash', t('navTrash'), () => renderSettingsSection('trash'), { badge: data.trash.length })),
       h('div', { class: 'menu-group' },
-        item('key', t('navAbout'), () => renderSettingsSection('about')),
-        item('settings', t('openFullSettings'), () => openFullSettings(), { external: true }))));
+        item('info', t('navAbout'), () => renderSettingsSection('about')),
+        item('tune', t('openFullSettings'), () => openFullSettings(), { external: true }))));
   document.querySelector('.menu-item')?.focus();
 }
 
