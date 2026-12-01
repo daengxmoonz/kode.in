@@ -232,3 +232,8 @@ body.dragging-file .dropzone { display: grid; }
 .advanced summary::before { content: "›"; display: inline-block; margin-right: 8px; transition: transform .15s; }
 .advanced[open] summary::before { transform: rotate(90deg); }
 .advanced .grid2 { padding-bottom: 12px; }
+
+.cam-screen { padding: 4px 14px 16px; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; min-height: 0; }
+.cam-screen .cam { flex-direction: column; align-items: stretch; gap: 12px; }
+.cam-screen .cam-frame { width: 100%; }
+.cam-screen .cam .stack { min-width: 0; }

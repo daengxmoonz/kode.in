@@ -290,3 +290,16 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* webcam QR scanner (lib/camera.js) */
+.cam { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.cam-frame { position: relative; width: 400px; max-width: 100%; }
+.cam-video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 14px; background: #000; transform: scaleX(-1); display: block; }
+.cam-guide { position: absolute; top: 10%; bottom: 10%; left: 50%; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid rgba(255, 255, 255, .85); border-radius: 12px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .25); pointer-events: none; }
+.cam-frame { overflow: hidden; border-radius: 14px; }
+.cam .stack { flex: 1; min-width: 220px; }
+.cam-status.ok { color: var(--accent); font-weight: 600; }
+.cam-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 200px; overflow-y: auto; }
+.cam-found li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.cam-found .avatar { width: 22px; height: 22px; display: grid; place-items: center; font: 500 16px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text)); }
+.cam-found .avatar.img img { width: 20px; height: 20px; border-radius: 5px; display: block; }

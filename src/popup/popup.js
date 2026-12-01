@@ -12,6 +12,7 @@ import { fillOtpInPage } from '../lib/fill.js';
 import { unlockWithHello } from '../lib/hello.js';
 import { toast, confirmDialog, passwordField, avatar, applyTheme, pickIcon } from '../lib/ui.js';
 import { settingsUI, openFullSettings } from '../lib/settings-ui.js';
+import { cameraScan, stopCamera } from '../lib/camera.js';
 
 const params = new URLSearchParams(location.search);
 const IS_WINDOW = params.get('mode') === 'window';
@@ -49,6 +50,11 @@ async function openList() {
   state.entries = await vault.loadEntries();
   state.tab = await activeTab();
   state.selected = null;
+  // Opened as the camera window: go straight to the camera (once, also after unlocking).
+  if (IS_WINDOW && params.get('view') === 'camera' && !state.cameraShown) {
+    state.cameraShown = true;
+    return renderCamera();
+  }
   renderList();
 }
 
@@ -89,6 +95,7 @@ function stopTicker() {
 
 function screen(...children) {
   stopTicker();
+  stopCamera();
   clear(app).append(...children.filter((c) => c instanceof Node));
 }
 
@@ -272,6 +279,7 @@ function renderList() {
     h('div', { class: 'brand' }, logo(22), h('span', {}, 'kode.in')),
     h('div', { class: 'top-actions' },
       !IS_WINDOW && iconButton('scan', t('scanTitle'), scan, { class: 'accent' }),
+      iconButton('camera', t('camStart'), openCamera),
       iconButton('plus', t('addTitle'), () => renderForm(null)),
       state.entries.length > 0 && iconButton('select', t('selectTitle'), () => enterSelect()),
       iconButton('settings', t('settingsTitle'), () => renderSettingsMenu()),
@@ -330,6 +338,7 @@ function renderCards() {
       h('p', { class: 'muted' }, IS_WINDOW ? t('emptyBodyWindow') : t('emptyBody')),
       h('div', { class: 'row' },
         !IS_WINDOW && h('button', { type: 'button', class: 'btn primary', onClick: scan }, icon('scan', 16), t('scanTitle')),
+        h('button', { type: 'button', class: 'btn ghost', onClick: openCamera }, icon('camera', 16), t('camShort')),
         h('button', { type: 'button', class: 'btn ghost', onClick: () => renderForm(null) }, icon('plus', 16), t('addManual')))));
     return;
   }
@@ -735,6 +744,32 @@ function reportAdded({ added, duplicates }) {
   if (added.length === 1) toast(t('addedOne', added[0].issuer || added[0].account), { kind: 'ok' });
   else if (added.length > 1) toast(t('addedMany', added.length), { kind: 'ok' });
   else if (duplicates.length) toast(t('duplicate', duplicates[0].issuer || duplicates[0].account), { kind: 'error' });
+}
+
+// ---------------------------------------------------------------- webcam
+
+// Chrome cannot ask for the camera inside the action popup, so the camera runs in a small window.
+async function openCamera() {
+  if (IS_WINDOW) return renderCamera();
+  await chrome.windows.create({ url: chrome.runtime.getURL('src/popup/popup.html?mode=window&view=camera'), type: 'popup', width: 460, height: 720, focused: true });
+  window.close();
+}
+
+function renderCamera() {
+  const area = h('div', { class: 'stack' });
+  const retry = () => area.replaceChildren(h('div', {}, h('button', { type: 'button', class: 'btn primary', onClick: start }, icon('camera', 16), t('camStart'))));
+  async function start() {
+    const ok = await cameraScan(area, {
+      onAdd: async (entries) => {
+        await addEntries(entries, 'camera');
+        renderList();
+      },
+      onClose: () => renderList(),
+    });
+    if (!ok) retry();
+  }
+  screen(subHeader(t('camStart'), () => renderList()), h('main', { class: 'cam-screen' }, h('p', { class: 'muted small' }, t('camHintAny')), area));
+  start();
 }
 
 async function scan() {

@@ -206,6 +206,8 @@ const S = {
   camTitle: ['Scan from your phone', 'Scan dari HP'],
   camHint: ['In Google Authenticator: menu ⋮ → Transfer accounts → Export accounts. Hold the phone screen in front of this computer’s camera.', 'Di Google Authenticator: menu ⋮ → Transfer akun → Ekspor akun. Arahkan layar HP ke kamera komputer ini.'],
   camStart: ['Scan with camera', 'Scan pakai kamera'],
+  camShort: ['Camera', 'Kamera'],
+  camHintAny: ['Hold a QR up to the camera: a new account’s QR, or an export from the authenticator on your phone (Google Authenticator: menu ⋮ → Transfer accounts → Export accounts).', 'Arahkan QR ke kamera: QR akun baru, atau ekspor dari authenticator di HP (Google Authenticator: menu ⋮ → Transfer akun → Ekspor akun).'],
   camWaiting: ['Bring the phone closer until the QR fills the box…', 'Dekatkan HP sampai QR memenuhi kotak…'],
   camBatch: ['QR $1 of $2 read, show the next QR on your phone', 'QR $1 dari $2 terbaca, tampilkan QR berikutnya di HP'],
   camFound: ['$1 accounts found', '$1 akun ditemukan'],
