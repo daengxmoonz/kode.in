@@ -1,11 +1,19 @@
 // Shared UI pieces for the popup and the options page.
 import { t } from './i18n.js';
 import { h, icon, iconButton, svgEl } from './dom.js';
-import { brandColor, brandSlug, brandPath, serviceByIcon, monogram, iconChoices } from './domains.js';
+import { brandColor, brandSlug, logoOf, serviceByIcon, monogram, iconChoices } from './domains.js';
 
-function brandMark(path, size = 24) {
-  const svg = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size, 'aria-hidden': 'true' });
-  svg.append(svgEl('path', { d: path, fill: 'currentColor' }));
+let uid = 0;
+// Logo markup comes only from the bundled, generated services.js. Gradient ids are made unique per copy
+// so the same logo can appear many times on one page.
+function brandMark(logo, size = 24) {
+  const svg = svgEl('svg', { viewBox: logo.viewBox, width: size, height: size, 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid meet' });
+  const n = ++uid;
+  svg.innerHTML = logo.body
+    .replace(/id="([^"]+)"/g, `id="$1-${n}"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#$1-${n})`)
+    .replace(/href="#([^"]+)"/g, `href="#$1-${n}"`);
+  if (logo.mono) svg.setAttribute('fill', 'currentColor');
   return svg;
 }
 
@@ -21,9 +29,9 @@ export function avatar(entry) {
   }
   const chosen = custom.startsWith('brand:') ? custom.slice(6) : '';
   const slug = chosen || brandSlug(entry.issuer);
-  const path = brandPath(slug);
-  const color = chosen ? serviceByIcon(chosen)?.color || brandColor(name) : brandColor(name);
-  return h('div', { class: `avatar ${path ? 'logo' : ''}`, style: { '--c': color } }, path ? brandMark(path) : monogram(entry.issuer, entry.account));
+  const logo = logoOf(slug);
+  const color = logo ? (logo.mono ? serviceByIcon(slug)?.color || 'var(--text)' : 'var(--text)') : brandColor(name);
+  return h('div', { class: `avatar ${logo ? 'logo' : ''}`, style: { '--c': color } }, logo ? brandMark(logo) : monogram(entry.issuer, entry.account));
 }
 
 // Uploaded pictures are cropped to a 64px square and stored as a small PNG inside the vault.
@@ -72,7 +80,7 @@ export function pickIcon(entry) {
       grid.replaceChildren(
         tile(t('iconAuto'), avatar({ ...entry, icon: '' }), '', 'auto'),
         tile(t('iconUpload'), icon('upload', 20), null, 'upload'),
-        ...list.map((c) => tile(c.name, h('span', { class: 'avatar logo', style: { '--c': c.color || 'var(--text)' } }, brandMark(brandPath(c.icon))), `brand:${c.icon}`)),
+        ...list.map((c) => tile(c.name, avatar({ issuer: c.name, icon: `brand:${c.icon}` }), `brand:${c.icon}`)),
       );
     };
     const search = h('input', { class: 'input', type: 'search', placeholder: t('iconSearchPh'), onInput: (e) => paint(e.target.value) });

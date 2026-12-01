@@ -1,6 +1,6 @@
 // Service recognition: issuer name -> known service (logo, colour, login domains).
 // The list lives in services.js (generated); everything is local, no favicon is ever fetched.
-import { SERVICES, BRANDS } from './services.js';
+import { SERVICES, LOGOS } from './services.js';
 
 const PALETTE = ['#4285F4', '#34A853', '#F9AB00', '#EA4335', '#A142F4', '#12B5CB', '#E8710A', '#F439A0'];
 
@@ -27,15 +27,17 @@ export function iconChoices() {
   return SERVICES.filter((s) => s.icon).map((s) => ({ name: s.name, icon: s.icon, color: s.color }));
 }
 
-export function brandPath(slug) {
-  return BRANDS[slug] || '';
+/** Bundled logo for a slug: { viewBox, body, mono } or null. */
+export function logoOf(slug) {
+  const l = LOGOS[slug];
+  return l ? { viewBox: l[0], body: l[1], mono: !!l[2] } : null;
 }
 
 export function serviceByIcon(slug) {
   return BY_ICON.get(slug) || null;
 }
 
-/** Simple Icons slug for an issuer, or ''. */
+/** Logo slug for an issuer, or ''. */
 export function brandSlug(issuer) {
   return findService(issuer)?.icon || '';
 }

@@ -1,4 +1,4 @@
-# Renders icons/icon{16,32,48,128}.png: the countdown arc and centre dot in Google blue, transparent background.
+# Renders icons/kodein-{16,32,48,128}.png: the countdown arc and centre dot in Google blue, transparent background.
 Add-Type -AssemblyName System.Drawing
 $out = Join-Path $PSScriptRoot '..\icons'
 New-Item -ItemType Directory -Force $out | Out-Null
@@ -27,7 +27,7 @@ foreach ($size in 16, 32, 48, 128) {
   $g2.SmoothingMode = 'AntiAlias'
   $g2.PixelOffsetMode = 'HighQuality'
   $g2.DrawImage($bmp, 0, 0, $size, $size)
-  $small.Save((Join-Path $out "icon$size.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+  $small.Save((Join-Path $out "kodein-$size.png"), [System.Drawing.Imaging.ImageFormat]::Png)
   $g2.Dispose(); $small.Dispose(); $g.Dispose(); $bmp.Dispose()
 }
 Get-ChildItem $out | Select-Object Name, Length

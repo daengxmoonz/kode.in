@@ -9,7 +9,7 @@ A lightweight, encrypted 2FA authenticator for Chrome. One click to scan the QR 
 - **Fast to use.** The popup opens straight into search: type, press Enter, and the code is copied. Shift+Enter fills it into the page. Accounts for the site you are on appear first.
 - **Imports** from Google Authenticator (export QR), Aegis (plain JSON), 2FAS and `otpauth://` links. **Exports** to an encrypted backup file or a QR per account.
 - TOTP (SHA-1/256/512, 6–8 digits, any period), HOTP, Steam Guard and Battle.net.
-- **Logos for 145 services**, recognised from the account's service name (no favicon is ever fetched). Any account can also get a logo picked by hand or a picture of your own.
+- **347 services recognised, 268 with a logo** (124 in full colour), matched from the account's service name; no favicon is ever fetched. Any account can also get another logo picked by hand or a picture of your own.
 - Auto-lock, clipboard clearing, brute-force backoff, blurred account names, 30-day trash, Windows Hello unlock, Indonesian and English.
 
 ## Install (development)
@@ -39,7 +39,11 @@ npm run zip                 # dist/kode.in-<version>.zip for the Web Store
 - [jsQR](https://github.com/cozmo/jsQR) 1.4.0, Apache-2.0 (`vendor/jsqr.mjs`, loaded only when scanning)
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4, MIT (`vendor/qrcode.mjs`, loaded only when showing a QR)
 - [Google Sans](https://fonts.google.com/specimen/Google+Sans), OFL-1.1 (`src/ui/fonts/`, the code digits)
-- [Simple Icons](https://simpleicons.org) 16.30.0, CC0-1.0 (`src/lib/services.js`, 145 brand marks bundled locally; regenerate with `node scripts/services.mjs <simple-icons folder>`). Brand names and logos belong to their owners.
+- Brand logos, bundled locally in `src/lib/services.js` (regenerate with `node scripts/services.mjs <folder>`, see the script header). Brand names and logos belong to their owners.
+  - [gilbarbara/logos](https://github.com/gilbarbara/logos) via `@iconify-json/logos`, CC0-1.0 (full-colour logos)
+  - [Devicon](https://github.com/devicons/devicon) via `@iconify-json/devicon`, MIT
+  - [Token Icons](https://github.com/0xa3k5/web3icons) via `@iconify-json/token-branded`, MIT (crypto exchanges)
+  - [Simple Icons](https://simpleicons.org) via `@iconify-json/simple-icons`, CC0-1.0 (single-colour marks and brand colours)
 
 ## License
 
