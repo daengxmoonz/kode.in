@@ -11,17 +11,20 @@ function readRegion(bitmap, sx, sy, sw, sh, scale) {
   return ctx.getImageData(0, 0, w, hgt);
 }
 
-/** Decode a QR inside bitmap (optionally inside rect {x,y,w,h} in bitmap pixels). Returns text or null. */
-export function decodeBitmap(jsQR, bitmap, rect) {
+/**
+ * Decode a QR inside bitmap (optionally inside rect {x,y,w,h} in bitmap pixels). Returns text or null.
+ * `only` forces a list of scales instead of the automatic ones.
+ */
+export function decodeBitmap(jsQR, bitmap, rect, only) {
   const sx = Math.max(0, Math.round(rect?.x || 0));
   const sy = Math.max(0, Math.round(rect?.y || 0));
   const sw = Math.min(bitmap.width - sx, Math.round(rect?.w || bitmap.width));
   const sh = Math.min(bitmap.height - sy, Math.round(rect?.h || bitmap.height));
   if (sw < 8 || sh < 8) return null;
   const side = Math.max(sw, sh);
-  const scales = [1];
-  if (side > 1400) scales.push(1400 / side, 900 / side);
-  if (side < 320) scales.push(2.5);
+  const scales = only ? [...only] : [1];
+  if (!only && side > 1400) scales.push(1400 / side, 900 / side);
+  if (!only && side < 320) scales.push(2.5);
   for (const scale of scales) {
     const img = readRegion(bitmap, sx, sy, sw, sh, scale);
     const res = jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });

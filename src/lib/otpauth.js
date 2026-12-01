@@ -1,5 +1,5 @@
 // otpauth:// URIs, Google Authenticator export (otpauth-migration://) and entry normalisation.
-import { base32Encode, isValidBase32, normalizeBase32 } from './base32.js';
+import { base32Decode, base32Encode, isValidBase32, normalizeBase32 } from './base32.js';
 import { ALGORITHMS, TYPES } from './otp.js';
 import { guessDomain } from './domains.js';
 
@@ -170,6 +170,98 @@ export function parseMigration(uri) {
   }
   if (!entries.length) throw new Error('bad-migration');
   return entries;
+}
+
+/** Batch info of a Google Authenticator export QR: { index, size, id } (size 1 when it is a single QR). */
+export function migrationInfo(uri) {
+  const m = String(uri).trim().match(/^otpauth-migration:\/\/offline\?(?:.*&)?data=([^&]+)/i);
+  if (!m) return null;
+  try {
+    const b64 = decodeURIComponent(m[1]).replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+    const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const info = { index: 0, size: 1, id: 0 };
+    for (const [f, v] of readMessage(bin)) {
+      if (f === 3) info.size = Math.max(1, v);
+      else if (f === 4) info.index = v;
+      else if (f === 5) info.id = v;
+    }
+    return info;
+  } catch {
+    return null;
+  }
+}
+
+function writeVarint(out, n) {
+  while (n >= 128) {
+    out.push((n % 128) | 0x80);
+    n = Math.floor(n / 128);
+  }
+  out.push(n);
+}
+
+function writeField(out, field, value) {
+  if (typeof value === 'number') {
+    writeVarint(out, field * 8);
+    writeVarint(out, value);
+  } else {
+    writeVarint(out, field * 8 + 2);
+    writeVarint(out, value.length);
+    for (const b of value) out.push(b);
+  }
+}
+
+/** Can this entry travel inside a Google Authenticator export? (It has no period, and only 6 or 8 digits.) */
+export function fitsMigration(e) {
+  return e.type !== 'steam' && (e.digits === 6 || e.digits === 8) && (e.type === 'hotp' || e.period === 30);
+}
+
+function encodeParams(e) {
+  const enc = new TextEncoder();
+  const out = [];
+  writeField(out, 1, base32Decode(e.secret));
+  writeField(out, 2, enc.encode(e.account || e.issuer || ''));
+  if (e.issuer) writeField(out, 3, enc.encode(e.issuer));
+  writeField(out, 4, { SHA1: 1, SHA256: 2, SHA512: 3 }[e.algorithm] || 1);
+  writeField(out, 5, e.digits === 8 ? 2 : 1);
+  writeField(out, 6, e.type === 'hotp' ? 1 : 2);
+  if (e.type === 'hotp') writeField(out, 7, e.counter || 0);
+  return out;
+}
+
+/**
+ * Entries -> Google Authenticator export QR texts (otpauth-migration://), split so each QR stays
+ * easy to scan from a screen. Entries the format cannot carry come back in `skipped`.
+ */
+export function buildMigration(entries, maxBytes = 450) {
+  const fit = entries.filter(fitsMigration);
+  const skipped = entries.filter((e) => !fitsMigration(e));
+  const chunks = [];
+  let cur = [];
+  let size = 0;
+  for (const e of fit) {
+    const p = encodeParams(e);
+    if (cur.length && size + p.length > maxBytes) {
+      chunks.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(p);
+    size += p.length + 3;
+  }
+  if (cur.length) chunks.push(cur);
+  const id = crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff;
+  const uris = chunks.map((params, i) => {
+    const out = [];
+    for (const p of params) writeField(out, 1, p);
+    writeField(out, 2, 1);
+    writeField(out, 3, chunks.length);
+    writeField(out, 4, i);
+    writeField(out, 5, id);
+    let bin = '';
+    for (const b of out) bin += String.fromCharCode(b);
+    return `otpauth-migration://offline?data=${encodeURIComponent(btoa(bin))}`;
+  });
+  return { uris, skipped };
 }
 
 /** Any QR / pasted text -> entries. Throws 'not-otp' when it is not an authenticator code. */

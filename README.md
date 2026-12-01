@@ -58,7 +58,7 @@
 | **Brute-force backoff** | After 5 wrong passwords, every attempt waits longer. |
 | **Logos for 268 services** | Full-colour logos for 347 recognised services, bundled locally. No favicon is ever fetched. Pick another logo or upload your own picture. |
 | **Every code type** | TOTP (SHA-1, SHA-256, SHA-512; 6–8 digits; any period), HOTP, Steam Guard and Battle.net. |
-| **Import & export** | Imports Google Authenticator export QRs, Aegis (plain JSON), 2FAS and `otpauth://` links. Exports an encrypted backup file or a QR per account. |
+| **Import & export** | Imports Google Authenticator export QRs, Aegis (plain JSON), 2FAS and `otpauth://` links. Exports an encrypted backup file, or moves accounts to your phone as Google Authenticator transfer QRs (works with Google Authenticator, Aegis, 2FAS, Ente). |
 | **Small touches** | Select several accounts to delete at once (long press or right click a card), pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian. |
 
 ### Keyboard shortcuts
@@ -84,7 +84,7 @@ Works the same in Edge (`edge://extensions`) and Brave (`brave://extensions`).
 > [!IMPORTANT]
 > The master password can't be recovered. Make an encrypted backup from **Settings › Backup & import** once your accounts are in.
 
-**Moving from another app?** Export from Google Authenticator (Transfer accounts › Export) and scan that QR, or import an Aegis or 2FAS file from **Settings › Backup & import**.
+**Moving from another app?** Export from Google Authenticator (Transfer accounts › Export) and hold the phone up to your webcam in **Settings › Backup & import › Scan from your phone**, or import an Aegis or 2FAS file from **Settings › Backup & import**.
 
 ## How it works
 

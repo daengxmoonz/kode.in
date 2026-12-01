@@ -20,6 +20,33 @@ body { font-size: 14px; min-height: 100vh; }
 .panel-head p { font-size: 12.5px; margin-top: 2px; }
 .panel-icon { flex: none; display: grid; place-items: center; height: 24px; color: var(--accent); }
 .qr-slot:not(:empty) { padding: 10px 8px 16px 54px; }
+.qr-details { margin-top: 10px; }
+.qr-details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 13px; padding: 6px 0; }
+
+.pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+.pick-row { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 10px; cursor: pointer; }
+.pick-row:hover { background: var(--surface-2); }
+.pick-row input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
+.pick-row .avatar { flex: none; width: 28px; height: 28px; display: grid; place-items: center; font: 500 19px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text)); }
+.pick-row .avatar.img img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; display: block; }
+.pick-all { font-weight: 600; }
+
+.xfer { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.xfer-qr .qr { width: 300px; height: 300px; }
+.xfer-label { display: grid; gap: 2px; font-size: 15px; }
+.xfer .stack { flex: 1; min-width: 220px; }
+
+.cam { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.cam-frame { position: relative; width: 400px; max-width: 100%; }
+.cam-video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 14px; background: #000; transform: scaleX(-1); display: block; }
+.cam-guide { position: absolute; top: 10%; bottom: 10%; left: 50%; aspect-ratio: 1; transform: translateX(-50%); border: 2px solid rgba(255, 255, 255, .85); border-radius: 12px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .25); pointer-events: none; }
+.cam-frame { overflow: hidden; border-radius: 14px; }
+.cam .stack { flex: 1; min-width: 220px; }
+.cam-status.ok { color: var(--accent); font-weight: 600; }
+.cam-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 200px; overflow-y: auto; }
+.cam-found li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.cam-found .avatar { width: 22px; height: 22px; display: grid; place-items: center; font: 500 16px/1 var(--code-font); color: color-mix(in srgb, var(--c) 85%, var(--text)); }
+.cam-found .avatar.img img { width: 20px; height: 20px; border-radius: 5px; display: block; }
 
 @media (max-width: 760px) {
   .opt-layout { grid-template-columns: 1fr; }

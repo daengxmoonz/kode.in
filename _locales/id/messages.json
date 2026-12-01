@@ -504,7 +504,67 @@
     "message": "Pindah ke HP"
   },
   "qrHint": {
-    "message": "Tampilkan akun sebagai QR lalu scan dengan HP. Siapa pun yang melihatnya bisa menyalin akun itu."
+    "message": "Tampilkan akun sebagai QR dengan format ekspor Google Authenticator. Bisa di-scan oleh Google Authenticator, Aegis, 2FAS dan Ente (cari menu Transfer atau Impor akun). Siapa pun yang melihat QR-nya bisa menyalin akun itu."
+  },
+  "xferStart": {
+    "message": "Tampilkan QR transfer"
+  },
+  "xferPick": {
+    "message": "Pilih akun yang mau dipindah"
+  },
+  "xferPw": {
+    "message": "Masukkan master password untuk menampilkan QR"
+  },
+  "xferShow": {
+    "message": "Tampilkan QR ($1 akun)"
+  },
+  "xferPage": {
+    "message": "QR $1 dari $2"
+  },
+  "xferPageAccounts": {
+    "message": "$1 akun di QR ini"
+  },
+  "xferHowto": {
+    "message": "Di HP: buka aplikasi authenticator, pilih Transfer / Impor akun, lalu scan semua QR berurutan."
+  },
+  "xferSkipped": {
+    "message": "Tidak ikut (format ekspor tidak mendukung pengaturannya), pakai QR per akun di bawah: $1"
+  },
+  "xferNone": {
+    "message": "Pilih minimal satu akun."
+  },
+  "prev": {
+    "message": "Sebelumnya"
+  },
+  "next": {
+    "message": "Berikutnya"
+  },
+  "done": {
+    "message": "Selesai"
+  },
+  "qrPerAccount": {
+    "message": "QR per akun"
+  },
+  "camTitle": {
+    "message": "Scan dari HP"
+  },
+  "camHint": {
+    "message": "Di Google Authenticator: menu ⋮ → Transfer akun → Ekspor akun. Arahkan layar HP ke kamera komputer ini."
+  },
+  "camStart": {
+    "message": "Scan pakai kamera"
+  },
+  "camWaiting": {
+    "message": "Dekatkan HP sampai QR memenuhi kotak…"
+  },
+  "camBatch": {
+    "message": "QR $1 dari $2 terbaca, tampilkan QR berikutnya di HP"
+  },
+  "camFound": {
+    "message": "$1 akun ditemukan"
+  },
+  "camAdd": {
+    "message": "Tambahkan $1 akun"
   },
   "qrShow": {
     "message": "Tampilkan QR"
@@ -601,6 +661,9 @@
   },
   "err_no_qr": {
     "message": "QR tidak ditemukan."
+  },
+  "err_no_camera": {
+    "message": "Kamera tidak bisa dibuka. Pastikan ada kamera dan kode.in diizinkan memakainya."
   },
   "err_not_otp": {
     "message": "QR itu bukan kode 2FA."

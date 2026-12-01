@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { base32Decode, base32Encode } from '../src/lib/base32.js';
 import { generate, codeAt, prettyCode } from '../src/lib/otp.js';
-import { parseOtpauth, buildOtpauth, parseMigration, entriesFromText, mergeEntries, normalizeEntry } from '../src/lib/otpauth.js';
+import { parseOtpauth, buildOtpauth, parseMigration, buildMigration, migrationInfo, entriesFromText, mergeEntries, normalizeEntry } from '../src/lib/otpauth.js';
 import { registrableDomain, hostMatches, domainStatus, guessDomain } from '../src/lib/domains.js';
 
 const enc = (s) => base32Encode(new TextEncoder().encode(s));
@@ -123,4 +123,24 @@ test('domains and anti-phishing', () => {
   assert.equal(domainStatus('login.microsoftonline.com', { domain: guessDomain('Microsoft') }), 'match');
   assert.equal(domainStatus('g00gle-login.xyz', { domain: 'google.com' }), 'mismatch');
   assert.equal(domainStatus('x.com', { domain: '' }), 'unknown');
+});
+
+test('Google Authenticator export: build, split and read back', () => {
+  const list = [];
+  for (let i = 0; i < 40; i++) list.push(normalizeEntry({ issuer: `Service ${i}`, account: `user${i}@example.com`, secret: enc(`secret-number-${i}-xx`) }));
+  list.push(normalizeEntry({ type: 'hotp', issuer: 'Bank', account: 'me', secret: S256, algorithm: 'SHA256', digits: 8, counter: 7 }));
+  list.push(normalizeEntry({ type: 'steam', issuer: 'Steam', account: 'daeng', secret: S1 }));
+  list.push(normalizeEntry({ issuer: 'Odd', account: 'x', secret: S1, period: 60 }));
+  const { uris, skipped } = buildMigration(list);
+  assert.deepEqual(skipped.map((e) => e.issuer), ['Steam', 'Odd']);
+  assert.ok(uris.length > 1);
+  const back = uris.flatMap((u) => parseMigration(u));
+  assert.equal(back.length, 41);
+  for (const [i, e] of back.entries()) {
+    for (const k of ['type', 'issuer', 'account', 'secret', 'algorithm', 'digits', 'counter']) assert.equal(e[k], list[i][k], `${i} ${k}`);
+  }
+  const infos = uris.map(migrationInfo);
+  assert.deepEqual(infos.map((x) => x.index), uris.map((_, i) => i));
+  assert.ok(infos.every((x) => x.size === uris.length && x.id === infos[0].id));
+  assert.equal(migrationInfo('otpauth://totp/A?secret=JBSWY3DPEHPK3PXP'), null);
 });

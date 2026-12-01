@@ -5,9 +5,9 @@ import { h, icon, solidIcon, clear, logo, svgEl } from '../lib/dom.js';
 import { toast, passwordField, avatar, applyTheme } from '../lib/ui.js';
 import * as vault from '../lib/vault.js';
 import { getSettings, updateSettings } from '../lib/settings.js';
-import { buildOtpauth, mergeEntries, entriesFromText } from '../lib/otpauth.js';
+import { buildOtpauth, buildMigration, migrationInfo, mergeEntries, entriesFromText } from '../lib/otpauth.js';
 import { createBackup, openBackup, parseImport } from '../lib/backup.js';
-import { decodeBlob, loadJsQR } from '../lib/qr.js';
+import { decodeBitmap, decodeBlob, loadJsQR } from '../lib/qr.js';
 import { settingsUI } from '../lib/settings-ui.js';
 
 const root = document.getElementById('app');
@@ -35,6 +35,7 @@ async function boot() {
 }
 
 function shell(...content) {
+  stopCamera();
   clear(root).append(
     h('header', { class: 'opt-header' }, h('div', { class: 'brand' }, logo(26), h('span', {}, 'kode.in')), h('span', { class: 'muted' }, t('settingsTitle'))),
     ...content.filter(Boolean));
@@ -125,13 +126,24 @@ function backupSection(data) {
     if (f) importFile(f, importArea);
   } });
 
+  const transferArea = h('div', { class: 'stack' });
+  const transferIdle = () => transferArea.replaceChildren(h('div', {}, h('button', { class: 'btn primary', type: 'button', disabled: !data.entries.length,
+    onClick: () => transferPick(data.entries, transferArea, transferIdle) }, icon('qr', 16), t('xferStart'))));
+  transferIdle();
+  const cameraArea = h('div', { class: 'stack' });
+  const cameraIdle = () => cameraArea.replaceChildren(h('div', {}, h('button', { class: 'btn ghost', type: 'button',
+    onClick: () => cameraScan(cameraArea, cameraIdle) }, icon('camera', 16), t('camStart'))));
+  cameraIdle();
+
   const last = ui.settings.lastBackupAt;
   return ui.panel('backup', 'backup', t('navBackup'), null,
     h('div', { class: 'opt-block' }, h('h3', {}, t('exportTitle')), h('p', { class: 'muted small' }, t('exportHint')), exportForm, expErr,
       last ? h('p', { class: 'muted small' }, `${t('backupNow')}: ${new Date(last).toLocaleString(lang)}`) : null),
     h('div', { class: 'opt-block' }, h('h3', {}, t('importTitle')), h('p', { class: 'muted small' }, t('importHint')),
       h('div', {}, h('button', { class: 'btn ghost', type: 'button', onClick: () => fileInput.click() }, icon('upload', 16), t('importFile'))), fileInput, importArea),
-    h('div', { class: 'opt-block' }, h('h3', {}, t('qrTitle')), h('p', { class: 'muted small' }, t('qrHint')), qrList(data.entries)));
+    h('div', { class: 'opt-block' }, h('h3', {}, t('camTitle')), h('p', { class: 'muted small' }, t('camHint')), cameraArea),
+    h('div', { class: 'opt-block' }, h('h3', {}, t('qrTitle')), h('p', { class: 'muted small' }, t('qrHint')), transferArea,
+      data.entries.length ? h('details', { class: 'qr-details' }, h('summary', {}, t('qrPerAccount')), qrList(data.entries)) : null));
 }
 
 async function importFile(file, area) {
@@ -197,6 +209,186 @@ function qrSvg(text) {
     svg.append(svgEl('rect', { width: n + 2 * m, height: n + 2 * m, fill: '#fff' }), svgEl('path', { d, fill: '#000' }));
     return svg;
   });
+}
+
+// ---------------------------------------------------------------- move to phone (Google Authenticator export QR)
+
+function transferPick(entries, area, onClose) {
+  const boxes = entries.map(() => h('input', { type: 'checkbox', checked: true, onChange: update }));
+  const all = h('input', { type: 'checkbox', checked: true, onChange: () => { boxes.forEach((b) => { b.checked = all.checked; }); update(); } });
+  const pw = passwordField(t('lockPasswordPh'));
+  const err = h('p', { class: 'form-error' });
+  const submit = h('button', { class: 'btn primary', type: 'submit' });
+  function update() {
+    const n = boxes.filter((b) => b.checked).length;
+    all.checked = n === boxes.length;
+    all.indeterminate = n > 0 && n < boxes.length;
+    submit.textContent = t('xferShow', n);
+    submit.disabled = !n;
+  }
+  update();
+  const form = h('form', { class: 'stack', onSubmit: async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const picked = entries.filter((_, i) => boxes[i].checked);
+    if (!picked.length) return (err.textContent = t('xferNone'));
+    if (!(await vault.verifyPassword(pw.input.value))) return (err.textContent = errorText({ code: 'bad-password' }));
+    await vault.touch();
+    transferShow(picked, area, onClose);
+  } },
+  h('p', { class: 'small' }, t('xferPick')),
+  h('label', { class: 'pick-row pick-all' }, all, h('span', {}, t('selectAll'))),
+  h('ul', { class: 'pick-list' }, entries.map((e, i) => h('li', {}, h('label', { class: 'pick-row' }, boxes[i], avatar(e),
+    h('span', { class: 'grow' }, h('span', { class: 'setting-title' }, e.issuer || e.account), e.issuer ? h('span', { class: 'muted small' }, ` ${e.account}`) : null))))),
+  h('p', { class: 'small' }, icon('lock', 14), ` ${t('xferPw')}`),
+  h('div', { class: 'row' }, h('div', { class: 'grow' }, pw.el), submit, h('button', { class: 'btn ghost', type: 'button', onClick: onClose }, t('cancel'))),
+  err);
+  area.replaceChildren(form);
+  pw.input.focus();
+}
+
+async function transferShow(entries, area, onClose) {
+  const { uris, skipped } = buildMigration(entries);
+  const counts = uris.map((u) => entriesFromText(u).length);
+  let page = 0;
+  let timer = 0;
+  const close = () => { clearTimeout(timer); onClose(); };
+  const svgs = await Promise.all(uris.map((u) => qrSvg(u)));
+  const slot = h('div', { class: 'xfer-qr' });
+  const label = h('div', { class: 'xfer-label' });
+  const prev = h('button', { class: 'btn ghost', type: 'button', onClick: () => go(page - 1) }, t('prev'));
+  const next = h('button', { class: 'btn primary', type: 'button', onClick: () => (page < uris.length - 1 ? go(page + 1) : close()) });
+  function go(i) {
+    page = i;
+    clearTimeout(timer);
+    timer = setTimeout(close, 180_000); // never leave the QR on screen unattended
+    vault.touch();
+    slot.replaceChildren(svgs[i]);
+    label.replaceChildren(h('strong', {}, t('xferPage', i + 1, uris.length)), h('span', { class: 'muted small' }, t('xferPageAccounts', counts[i])));
+    prev.disabled = i === 0;
+    next.textContent = i < uris.length - 1 ? t('next') : t('done');
+  }
+  const skippedNote = skipped.length ? h('p', { class: 'muted small' }, t('xferSkipped', skipped.map((e) => (e.issuer && e.account ? `${e.issuer} (${e.account})` : e.issuer || e.account)).join(', '))) : null;
+  if (!uris.length) {
+    area.replaceChildren(skippedNote, h('div', {}, h('button', { class: 'btn ghost', type: 'button', onClick: close }, t('cancel'))));
+    return;
+  }
+  area.replaceChildren(h('div', { class: 'xfer' }, slot, h('div', { class: 'stack' }, label, h('p', { class: 'muted small' }, t('xferHowto')),
+    h('div', { class: 'row' }, prev, next, h('button', { class: 'btn ghost', type: 'button', onClick: close }, t('cancel'))))), skippedNote);
+  go(0);
+}
+
+// ---------------------------------------------------------------- scan from phone (webcam)
+
+let stopCamera = () => {};
+
+async function cameraScan(area, onClose) {
+  stopCamera();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (ex) {
+    console.warn(ex);
+    toast(errorText({ code: 'no-camera' }), { kind: 'error', duration: 4000 });
+    return;
+  }
+  const jsQR = await loadJsQR();
+  const video = h('video', { class: 'cam-video', autoplay: true, muted: true, playsinline: true });
+  video.srcObject = stream;
+  const found = new Map(); // type:secret -> entry
+  const seen = new Set(); // QR texts already read
+  const batches = new Map(); // export id -> { size, got: Set }
+  const status = h('p', { class: 'small cam-status' }, t('camWaiting'));
+  const names = h('ul', { class: 'cam-found' });
+  const add = h('button', { class: 'btn primary', type: 'button', disabled: true, onClick: async () => {
+    const entries = [...found.values()];
+    stopCamera();
+    const r = await vault.updateData((d) => {
+      const m = mergeEntries(d.entries, entries);
+      d.entries = m.list;
+      return m;
+    });
+    toast(t('importResult', r.added.length, r.duplicates.length), { kind: 'ok', duration: 4000 });
+    await render();
+    document.getElementById('backup')?.scrollIntoView();
+  } }, t('camAdd', 0));
+  let running = true;
+  let timer = 0;
+  stopCamera = () => {
+    running = false;
+    clearTimeout(timer);
+    stream.getTracks().forEach((tr) => tr.stop());
+    stopCamera = () => {};
+  };
+  area.replaceChildren(h('div', { class: 'cam' }, h('div', { class: 'cam-frame' }, video, h('div', { class: 'cam-guide' })), h('div', { class: 'stack' }, status, names,
+    h('div', { class: 'row' }, add, h('button', { class: 'btn ghost', type: 'button', onClick: () => { stopCamera(); onClose(); } }, t('cancel'))))));
+
+  function onText(text) {
+    if (seen.has(text)) return;
+    let entries;
+    try {
+      entries = entriesFromText(text);
+    } catch {
+      return; // some other QR
+    }
+    seen.add(text);
+    const info = migrationInfo(text);
+    if (info && info.size > 1) {
+      const b = batches.get(info.id) || { size: info.size, got: new Set() };
+      b.got.add(info.index);
+      batches.set(info.id, b);
+    }
+    for (const e of entries) {
+      const key = `${e.type}:${e.secret}`;
+      if (!found.has(key)) {
+        found.set(key, e);
+        names.append(h('li', {}, avatar(e), h('span', {}, e.issuer || e.account)));
+      }
+    }
+    const open = [...batches.values()].find((b) => b.got.size < b.size);
+    status.textContent = open ? t('camBatch', open.got.size, open.size) : t('camFound', found.size);
+    status.classList.add('ok');
+    add.textContent = t('camAdd', found.size);
+    add.disabled = false;
+    vault.touch();
+  }
+
+  // Chrome's own detector (macOS, ChromeOS) reads dense phone-screen QRs far better than jsQR.
+  let detector = null;
+  try {
+    if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) detector = new BarcodeDetector({ formats: ['qr_code'] });
+  } catch { /* fall back to jsQR */ }
+
+  // jsQR: whole frame, then the middle (where the guide box is) at two sizes, one per tick.
+  let pass = 0;
+  async function readFrame() {
+    if (detector) {
+      const codes = await detector.detect(video);
+      return codes.map((c) => c.rawValue);
+    }
+    const bmp = await createImageBitmap(video);
+    try {
+      const side = Math.min(bmp.width, bmp.height) * 0.8;
+      const mid = { x: (bmp.width - side) / 2, y: (bmp.height - side) / 2, w: side, h: side };
+      const text = [() => decodeBitmap(jsQR, bmp), () => decodeBitmap(jsQR, bmp, mid, [1]), () => decodeBitmap(jsQR, bmp, mid, [1.5])][pass++ % 3]();
+      return text ? [text] : [];
+    } finally {
+      bmp.close();
+    }
+  }
+
+  async function tick() {
+    if (!running) return;
+    if (video.readyState >= 2 && video.videoWidth) {
+      try {
+        for (const text of await readFrame()) onText(text);
+      } catch (ex) {
+        console.warn(ex); // keep scanning
+      }
+    }
+    if (running) timer = setTimeout(tick, 120);
+  }
+  tick();
 }
 
 function qrList(entries) {

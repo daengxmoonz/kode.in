@@ -28,7 +28,7 @@ WHAT YOU GET
 • Phishing warning: every account knows its website. Filling a code on a look-alike domain stops and asks you first.
 • Logos for 268 services, bundled in the extension (no favicons fetched). Pick another logo or upload your own picture.
 • Every code type: TOTP (SHA-1, SHA-256, SHA-512, 6–8 digits, any period), HOTP, Steam Guard and Battle.net.
-• Import from Google Authenticator (export QR), Aegis, 2FAS and otpauth:// links. Export an encrypted backup file or a QR per account.
+• Import from Google Authenticator (export QR), Aegis, 2FAS and otpauth:// links. Scan a phone's export QR with your webcam. Export an encrypted backup file, or move accounts to your phone as transfer QRs.
 • Select several accounts to delete at once, pin and reorder accounts, blur account names while screen sharing, 30-day trash, dark and light themes, English and Indonesian.
 
 SECURE BY DESIGN

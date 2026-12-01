@@ -504,7 +504,67 @@
     "message": "Move to your phone"
   },
   "qrHint": {
-    "message": "Show an account as a QR code and scan it with your phone. Anyone who sees it can copy the account."
+    "message": "Show your accounts as QR codes in the Google Authenticator export format. Google Authenticator, Aegis, 2FAS and Ente can scan them (look for Transfer or Import accounts). Anyone who sees the QR can copy the accounts."
+  },
+  "xferStart": {
+    "message": "Show transfer QR"
+  },
+  "xferPick": {
+    "message": "Choose the accounts to move"
+  },
+  "xferPw": {
+    "message": "Enter your master password to show the QR codes"
+  },
+  "xferShow": {
+    "message": "Show QR ($1 accounts)"
+  },
+  "xferPage": {
+    "message": "QR $1 of $2"
+  },
+  "xferPageAccounts": {
+    "message": "$1 accounts in this QR"
+  },
+  "xferHowto": {
+    "message": "On your phone: open the authenticator, choose Transfer / Import accounts and scan every QR in order."
+  },
+  "xferSkipped": {
+    "message": "Not included (the export format has no room for their settings), use the QR per account below: $1"
+  },
+  "xferNone": {
+    "message": "Pick at least one account."
+  },
+  "prev": {
+    "message": "Previous"
+  },
+  "next": {
+    "message": "Next"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "qrPerAccount": {
+    "message": "QR per account"
+  },
+  "camTitle": {
+    "message": "Scan from your phone"
+  },
+  "camHint": {
+    "message": "In Google Authenticator: menu ⋮ → Transfer accounts → Export accounts. Hold the phone screen in front of this computer’s camera."
+  },
+  "camStart": {
+    "message": "Scan with camera"
+  },
+  "camWaiting": {
+    "message": "Bring the phone closer until the QR fills the box…"
+  },
+  "camBatch": {
+    "message": "QR $1 of $2 read, show the next QR on your phone"
+  },
+  "camFound": {
+    "message": "$1 accounts found"
+  },
+  "camAdd": {
+    "message": "Add $1 accounts"
   },
   "qrShow": {
     "message": "Show QR"
@@ -601,6 +661,9 @@
   },
   "err_no_qr": {
     "message": "No QR code found."
+  },
+  "err_no_camera": {
+    "message": "Could not open the camera. Check that one is connected and that kode.in may use it."
   },
   "err_not_otp": {
     "message": "That QR is not a 2FA code."
