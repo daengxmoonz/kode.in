@@ -3,15 +3,17 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/Install-guide-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install guide" /></a>
+  <a href="https://chromewebstore.google.com/detail/lmeacibbbnmmicemfiacfkdhigjnnhgb"><img src="https://img.shields.io/badge/Get%20it%20for-Chrome-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Get it for Chrome" /></a>
   &nbsp;
-  <a href="https://github.com/daengxmoonz/kode.in/releases/latest/download/kode.in.zip"><img src="https://img.shields.io/badge/Download-kode.in.zip-27272a?style=for-the-badge&logo=github&logoColor=white" alt="Download zip" /></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Install-guide-27272a?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Install guide" /></a>
   &nbsp;
   <a href="https://github.com/daengxmoonz/kode.in/issues/new"><img src="https://img.shields.io/badge/Report-a%20bug-27272a?style=for-the-badge&logo=github&logoColor=white" alt="Report a bug" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/manifest-json/v/daengxmoonz/kode.in?style=flat-square&color=1a73e8&label=version" alt="Version" />
+  <a href="https://chromewebstore.google.com/detail/lmeacibbbnmmicemfiacfkdhigjnnhgb"><img src="https://img.shields.io/chrome-web-store/v/lmeacibbbnmmicemfiacfkdhigjnnhgb?style=flat-square&color=1a73e8&label=chrome%20web%20store" alt="Chrome Web Store version" /></a>
+  <a href="https://chromewebstore.google.com/detail/lmeacibbbnmmicemfiacfkdhigjnnhgb"><img src="https://img.shields.io/chrome-web-store/users/lmeacibbbnmmicemfiacfkdhigjnnhgb?style=flat-square&color=1a73e8" alt="Chrome Web Store users" /></a>
+  <a href="https://chromewebstore.google.com/detail/lmeacibbbnmmicemfiacfkdhigjnnhgb"><img src="https://img.shields.io/chrome-web-store/rating/lmeacibbbnmmicemfiacfkdhigjnnhgb?style=flat-square&color=1a73e8" alt="Chrome Web Store rating" /></a>
   <img src="https://img.shields.io/badge/Manifest-V3-1a73e8?style=flat-square" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/encryption-AES--256--GCM-34a853?style=flat-square" alt="AES-256-GCM encryption" />
   <img src="https://img.shields.io/badge/data%20collected-none-34a853?style=flat-square" alt="No data collected" />
@@ -72,7 +74,9 @@
 
 ## Install
 
-kode.in isn't on the Chrome Web Store yet. Install the latest build from GitHub:
+**From the Chrome Web Store (recommended):** open **[kode.in on the Chrome Web Store](https://chromewebstore.google.com/detail/lmeacibbbnmmicemfiacfkdhigjnnhgb)** and click **Add to Chrome**. Updates arrive automatically.
+
+**Manual install (latest build from GitHub):**
 
 1. Download **[kode.in.zip](https://github.com/daengxmoonz/kode.in/releases/latest/download/kode.in.zip)** from the [latest release](https://github.com/daengxmoonz/kode.in/releases/latest) and unzip it. (There's no build step, so a `git clone` of this repo works too.)
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
